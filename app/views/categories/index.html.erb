@@ -1,24 +1,68 @@
-<div class="container">
-  <h1 class="list blue">CATEGORIES</h1>
+<% content_for :title, t('categories.title') %>
 
-  <div class="sub-container">
-    <% @categories.each do |category| %>
-      <div class="list">
-				<div class="item">
-        	<%= image_tag(category.icon, alt: "Category icon") %>
-				</div>
-				<div class="item category">
-        	<%= link_to category.name, category_path(category) %>
-				</div>
-				<div class="item amount">
-        	$<%= category.payments.sum(:amount) %>
-				</div>
-      </div>
-    <% end %>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-editorial text-3xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('categories.title') %></h1>
+      <p class="text-sm text-[#64748B] dark:text-[#A39E93] mt-1"><%= t('categories.subtitle') %></p>
+    </div>
+    <%= link_to "+ #{t('categories.add_button')}", new_category_path,
+        class: "inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm transition-colors" %>
   </div>
-	<div>
-		<div class="add-new">
-  		<%= link_to "ADD A NEW CATEGORY", new_category_path %>
-		</div>	
-	</div>
+
+  <% if @categories.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <% @categories.each do |cat| %>
+        <% spent = (@monthly_spent[cat.id] || 0).to_d %>
+        <% count = @monthly_counts[cat.id] || 0 %>
+        <% util = cat.utilization_percentage(spent) %>
+        <% status = cat.budget_status(spent) %>
+        <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <%= link_to category_path(cat), class: "flex items-center gap-3 min-w-0 group" do %>
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm" style="background-color: <%= cat.color_accent %>;">
+                  <%= category_icon_svg(cat.icon, classes: "w-5 h-5") %>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="font-editorial text-lg font-semibold text-[#141824] dark:text-[#F5F2EB] group-hover:text-[#B45309] dark:group-hover:text-[#EAB308] truncate transition-colors">
+                    <%= cat.name %>
+                  </h2>
+                  <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.categories_section.entries', count: count) %></p>
+                </div>
+              <% end %>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold border <%= budget_badge_class(status) %>">
+                <%= t("dashboard.categories_section.status.#{status}") %>
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between text-xs mb-2">
+              <span class="tabular-money font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= format_money(spent) %></span>
+              <span class="tabular-money text-[#64748B] dark:text-[#A39E93]">/ <%= format_money(cat.monthly_budget) %></span>
+            </div>
+            <div class="h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+              <div class="h-full rounded-full budget-progress-fill <%= budget_bar_color_class(status) %>" style="width: <%= [util, 100.0].min %>%;"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[#EFE9DC] dark:border-[#2C2822] text-xs">
+            <%= link_to t('categories.add_entry'), new_category_payment_path(cat),
+                class: "font-semibold text-[#B45309] dark:text-[#EAB308] hover:underline" %>
+            <div class="flex items-center gap-3">
+              <%= link_to t('categories.edit'), edit_category_path(cat), class: "text-[#64748B] dark:text-[#A39E93] hover:text-[#141824] dark:hover:text-[#F5F2EB]" %>
+              <%= button_to t('categories.delete'), category_path(cat), method: :delete,
+                  data: { turbo_confirm: t('categories.confirm_delete') },
+                  class: "text-[#BE123C] hover:underline cursor-pointer" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="rounded-2xl border border-dashed border-[#D4CBB8] dark:border-[#3A342B] bg-white dark:bg-[#1C1A17] p-12 text-center">
+      <p class="text-sm text-[#64748B] dark:text-[#A39E93] mb-4"><%= t('categories.empty') %></p>
+      <%= link_to "+ #{t('categories.add_button')}", new_category_path,
+          class: "inline-flex items-center px-4 py-2 rounded-xl bg-[#141824] dark:bg-[#D97706] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold" %>
+    </div>
+  <% end %>
 </div>

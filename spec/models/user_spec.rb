@@ -1,28 +1,23 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  describe 'associations' do
-    it 'has many categories' do
-      association = described_class.reflect_on_association(:categories)
-      expect(association.macro).to eq(:has_many)
-    end
-
-    it 'has many payments' do
-      association = described_class.reflect_on_association(:payments)
-      expect(association.macro).to eq(:has_many)
-    end
+  it 'is valid with valid attributes' do
+    expect(build(:user)).to be_valid
   end
 
-  describe 'validations' do
-    it 'validates presence of name' do
-      user = User.new(email: 'john@gmail.com', password: '123456')
-      expect(user.valid?).to eq(false)
-      expect(user.errors[:name]).to include("can't be blank")
-    end
+  it 'validates name presence' do
+    user = build(:user, name: '')
+    expect(user).not_to be_valid
+  end
 
-    it 'is valid with a name' do
-      user = User.new(name: 'John', email: 'john@gmail.com', password: '123456')
-      expect(user.valid?).to eq(true)
-    end
+  it 'validates supported currencies and locales' do
+    expect(build(:user, currency: 'BTC')).not_to be_valid
+    expect(build(:user, locale: 'de')).not_to be_valid
+    expect(build(:user, currency: 'MAD', locale: 'fr')).to be_valid
+  end
+
+  it 'returns the right currency symbol' do
+    expect(build(:user, currency: 'EUR').currency_symbol).to eq('€')
+    expect(build(:user, currency: 'MAD').currency_symbol).to eq('MAD ')
   end
 end

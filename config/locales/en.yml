@@ -1,31 +1,183 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  app:
+    name: "Aurelia Ledger"
+    tagline: "Private Wealth & Smart Budget Management"
+    short_desc: "Editorial personal finance clarity powered by PostgreSQL and AI coaching."
+  nav:
+    dashboard: "Dashboard"
+    categories: "Categories"
+    transactions: "Ledger"
+    sign_in: "Sign In"
+    sign_up: "Create Account"
+    sign_out: "Sign Out"
+    try_demo: "Try Live Demo Account"
+    demo_badge: "Live Demo"
+    toggle_theme: "Toggle Theme"
+  flash:
+    demo_signed_in: "Welcome to the Aurelia Ledger live demo account."
+    currency_updated: "Display currency updated to %{currency}."
+    category_created: "Category created successfully."
+    category_updated: "Category updated successfully."
+    category_deleted: "Category deleted."
+    transaction_created: "Transaction recorded successfully."
+    transaction_updated: "Transaction updated successfully."
+    transaction_deleted: "Transaction removed."
+  splash:
+    eyebrow: "PRIVATE WEALTH LEDGER"
+    headline: "Master your cashflow with quiet editorial precision."
+    subheadline: "Track monthly envelopes, inspect 6-month liquidity trends, export audit-ready CSV ledgers, and receive real-time 50/30/20 guidance from your AI Financial Coach."
+    cta_demo: "Try Live Demo Account"
+    cta_demo_hint: "1-click instant access • 6 categories • 39 realistic entries"
+    cta_signup: "Open Free Ledger"
+    cta_signin: "Sign In"
+    features:
+      envelopes_title: "Smart Budget Envelopes"
+      envelopes_desc: "Color-coded monthly caps with real-time emerald, amber, and crimson utilization alerts."
+      charts_title: "Interactive Cashflow Analytics"
+      charts_desc: "Category distribution donut and 6-month income vs. expense comparisons."
+      coach_title: "AI Financial Coach"
+      coach_desc: "Server-side Gemini insights with a zero-breakage deterministic 50/30/20 engine."
+      csv_title: "Audit-Ready CSV Export"
+      csv_desc: "Filter by merchant, date range, category, or flow type and export in one click."
+  dashboard:
+    title: "Executive Overview"
+    subtitle: "Monthly wealth pulse for %{month}"
+    new_transaction: "New Entry"
+    new_category: "New Category"
+    kpi:
+      spent: "Spent This Month"
+      income: "Total Income"
+      savings_rate: "Net Savings Rate"
+      remaining_budget: "Remaining Budget"
+      most_active: "Most Active Category"
+      of_budget: "of %{budget} budget"
+      net_saved: "%{amount} net saved"
+      entries_count: "%{count} entries this month"
+      no_activity: "No activity yet"
+    charts:
+      spending_by_category: "Spending by Category"
+      spending_subtitle: "Current month expense distribution"
+      cashflow_trend: "6-Month Cashflow Trend"
+      cashflow_subtitle: "Monthly income vs. expenses"
+      income_label: "Income"
+      expenses_label: "Expenses"
+      empty_chart: "Record expenses this month to populate your chart."
+    categories_section:
+      title: "Category Budget Health"
+      manage_all: "Manage Categories"
+      entries:
+        one: "1 entry"
+        other: "%{count} entries"
+      status:
+        healthy: "On Track"
+        warning: "Near Cap"
+        exceeded: "Overspent"
+      remaining: "%{amount} left"
+      over_by: "%{amount} over"
+    recent:
+      title: "Recent Ledger Activity"
+      view_all: "View Full Ledger"
+      empty: "No transactions recorded yet."
+    coach:
+      title: "AI Financial Coach"
+      subtitle: "Personalized 50/30/20 & budget variance brief"
+      refresh_button: "Analyze with AI Coach"
+      analyzing: "Analyzing..."
+      badge_ai: "AI Powered"
+      badge_engine: "Financial Engine"
+      health_score: "Health Score"
+      alerts_heading: "Budget Alerts"
+      tips_heading: "Actionable Recommendations"
+      no_alerts: "All category envelopes are currently within safe monthly thresholds."
+  categories:
+    title: "Budget Categories"
+    subtitle: "Organize spending envelopes and monthly caps"
+    new_title: "Create Category"
+    edit_title: "Edit Category"
+    add_button: "New Category"
+    empty: "Create your first budget category to start tracking."
+    monthly_cap: "Monthly Budget Cap"
+    spent_this_month: "Spent this month"
+    total_all_time: "All-time volume"
+    add_entry: "Add Entry"
+    edit: "Edit"
+    delete: "Delete"
+    confirm_delete: "Delete this category? Transactions will remain in your ledger."
+    form:
+      name: "Category Name"
+      name_placeholder: "e.g., Dining & Groceries"
+      monthly_budget: "Monthly Budget"
+      icon: "Icon"
+      color: "Accent Color"
+      save: "Save Category"
+      cancel: "Cancel"
+  transactions:
+    title: "Financial Ledger"
+    subtitle: "Search, filter, and export your complete transaction history"
+    new_title: "Record Transaction"
+    edit_title: "Edit Transaction"
+    add_button: "New Entry"
+    export_csv: "Export CSV"
+    filters:
+      search_placeholder: "Search merchant or notes..."
+      all_categories: "All Categories"
+      all_types: "All Types"
+      expense: "Expense"
+      income: "Income"
+      from: "From"
+      to: "To"
+      apply: "Filter"
+      reset: "Reset"
+    summary:
+      showing: "Showing %{count} entries"
+      expenses: "Expenses"
+      income: "Income"
+    table:
+      date: "Date"
+      merchant: "Merchant / Description"
+      category: "Categories"
+      type: "Type"
+      amount: "Amount"
+      actions: "Actions"
+      empty: "No transactions match your current filters."
+      uncategorized: "Uncategorized"
+    confirm_delete: "Remove this transaction from your ledger?"
+    form:
+      name: "Merchant / Title"
+      name_placeholder: "e.g., Whole Foods Market"
+      amount: "Amount"
+      type: "Transaction Type"
+      occurred_at: "Date & Time"
+      categories: "Categories"
+      notes: "Notes (Optional)"
+      notes_placeholder: "Receipt reference, memo, or context..."
+      save: "Save Transaction"
+      cancel: "Cancel"
+  auth:
+    sign_in_title: "Welcome Back"
+    sign_in_subtitle: "Access your private financial ledger."
+    sign_up_title: "Open Your Ledger"
+    sign_up_subtitle: "Create a secure account in seconds."
+    name: "Full Name"
+    email: "Email Address"
+    password: "Password"
+    password_confirmation: "Confirm Password"
+    remember_me: "Keep me signed in"
+    submit_sign_in: "Sign In"
+    submit_sign_up: "Create Account"
+    or_demo: "Or explore immediately"
+    no_account: "New to Aurelia Ledger?"
+    have_account: "Already have an account?"
+  footer:
+    designed_by: "Designed & Built by Ajrass Tajemouti"
+    portfolio: "Portfolio"
+    github: "GitHub"
+    install_app: "Install App"
+    install_title: "Install Aurelia Ledger"
+    install_desc: "Add Aurelia Ledger to your home screen or desktop for instant standalone access."
+    install_ios: "iOS Safari: Tap Share → Add to Home Screen."
+    install_desktop: "Chrome / Edge: Click the Install icon in your address bar."
+    close: "Close"
+  date:
+    abbr_month_names: [~, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+    month_names: [~, January, February, March, April, May, June, July, August, September, October, November, December]

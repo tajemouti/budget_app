@@ -1,43 +1,34 @@
 require 'rails_helper'
 
 RSpec.describe Payment, type: :model do
-  describe 'associations' do
-    it 'belongs to an author (User)' do
-      association = described_class.reflect_on_association(:author)
-      expect(association.macro).to eq(:belongs_to)
-      expect(association.class_name).to eq('User')
+  let(:user) { create(:user) }
+
+  describe 'validations' do
+    it 'is valid with valid attributes' do
+      expect(build(:payment, author: user)).to be_valid
     end
 
-    it 'has many category_payments' do
-      association = described_class.reflect_on_association(:category_payments)
-      expect(association.macro).to eq(:has_many)
-      expect(association.options[:dependent]).to eq(:destroy)
+    it 'requires name and positive amount' do
+      expect(build(:payment, author: user, name: '')).not_to be_valid
+      expect(build(:payment, author: user, amount: 0)).not_to be_valid
+      expect(build(:payment, author: user, amount: -5)).not_to be_valid
     end
 
-    it 'has many categories through category_payments' do
-      association = described_class.reflect_on_association(:categories)
-      expect(association.macro).to eq(:has_many)
-      expect(association.options[:through]).to eq(:category_payments)
+    it 'defaults occurred_at on create' do
+      payment = create(:payment, author: user, occurred_at: nil)
+      expect(payment.occurred_at).to be_present
     end
   end
 
-  describe 'validations' do
-    it 'validates presence of name' do
-      payment = Payment.new(amount: 100)
-      expect(payment.valid?).to eq(false)
-      expect(payment.errors[:name]).to include("can't be blank")
-    end
+  describe '.to_csv' do
+    it 'generates RFC-compliant CSV with headers and rows' do
+      cat = create(:category, author: user, name: 'Dining')
+      tx = create(:payment, author: user, name: 'Bistro', amount: 42.50, transaction_type: :expense, notes: 'Lunch')
+      tx.categories << cat
 
-    it 'validates presence of amount' do
-      payment = Payment.new(name: 'Rent')
-      expect(payment.valid?).to eq(false)
-      expect(payment.errors[:amount]).to include("can't be blank")
-    end
-
-    it 'is valid with a name and amount' do
-      user = User.create(name: 'John', email: 'john@gmail.com', password: '123456')
-      payment = Payment.new(name: 'Rent', amount: 100, author: user)
-      expect(payment.valid?).to eq(true)
+      csv = described_class.to_csv([tx])
+      expect(csv).to include('Date,Name,Type,Amount,Categories,Notes')
+      expect(csv).to include('Bistro,expense,42.50,Dining,Lunch')
     end
   end
 end

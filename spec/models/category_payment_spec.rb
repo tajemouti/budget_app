@@ -1,15 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe CategoryPayment, type: :model do
-  describe 'associations' do
-    it 'belongs to a category' do
-      association = described_class.reflect_on_association(:category)
-      expect(association.macro).to eq(:belongs_to)
-    end
+  it 'prevents duplicate category-payment pairs' do
+    user = create(:user)
+    cat = create(:category, author: user)
+    payment = create(:payment, author: user)
 
-    it 'belongs to a payment' do
-      association = described_class.reflect_on_association(:payment)
-      expect(association.macro).to eq(:belongs_to)
-    end
+    create(:category_payment, category: cat, payment: payment) if FactoryBot.factories.registered?(:category_payment)
+    CategoryPayment.find_or_create_by!(category: cat, payment: payment)
+
+    duplicate = CategoryPayment.new(category: cat, payment: payment)
+    expect(duplicate).not_to be_valid
   end
 end

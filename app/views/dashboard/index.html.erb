@@ -1,0 +1,222 @@
+<% content_for :title, t('dashboard.title') %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B45309] dark:text-[#EAB308]">
+        <%= t('app.name') %>
+      </p>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#141824] dark:text-[#F5F2EB] mt-1">
+        <%= t('dashboard.title') %>
+      </h1>
+      <p class="text-sm text-[#64748B] dark:text-[#A39E93] mt-1">
+        <%= t('dashboard.subtitle', month: I18n.l(@metrics[:month], format: '%B %Y')) %>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <%= link_to new_category_path,
+          class: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-white dark:bg-[#1C1A17] hover:border-[#B45309] text-xs font-semibold text-[#141824] dark:text-[#F5F2EB] transition-colors" do %>
+        <span>+ <%= t('dashboard.new_category') %></span>
+      <% end %>
+      <%= link_to new_transaction_path,
+          class: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm transition-colors" do %>
+        <span>+ <%= t('dashboard.new_transaction') %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- KPI Summary Strip -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <!-- Total Spent -->
+    <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+      <p class="text-xs font-medium text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.spent') %></p>
+      <p class="tabular-money text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB] mt-2">
+        <%= format_money(@metrics[:total_spent]) %>
+      </p>
+      <p class="text-[11px] text-[#64748B] dark:text-[#A39E93] mt-1.5 tabular-money">
+        <%= t('dashboard.kpi.of_budget', budget: format_money(@metrics[:total_budget])) %>
+      </p>
+    </div>
+
+    <!-- Total Income -->
+    <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+      <p class="text-xs font-medium text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.income') %></p>
+      <p class="tabular-money text-2xl font-semibold text-[#15803D] dark:text-[#86EFAC] mt-2">
+        <%= format_money(@metrics[:total_income]) %>
+      </p>
+      <p class="text-[11px] text-[#64748B] dark:text-[#A39E93] mt-1.5 tabular-money">
+        <%= t('dashboard.kpi.net_saved', amount: format_money(@metrics[:net_savings])) %>
+      </p>
+    </div>
+
+    <!-- Net Savings Rate -->
+    <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+      <p class="text-xs font-medium text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.savings_rate') %></p>
+      <p class="tabular-money text-2xl font-semibold mt-2 <%= @metrics[:savings_rate] >= 20 ? 'text-[#15803D] dark:text-[#86EFAC]' : (@metrics[:savings_rate] >= 0 ? 'text-[#B45309] dark:text-[#EAB308]' : 'text-[#BE123C] dark:text-[#FDA4AF]') %>">
+        <%= format('%.1f', @metrics[:savings_rate]) %>%
+      </p>
+      <p class="text-[11px] text-[#64748B] dark:text-[#A39E93] mt-1.5">50 / 30 / 20 Benchmark</p>
+    </div>
+
+    <!-- Remaining Budget -->
+    <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+      <p class="text-xs font-medium text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.remaining_budget') %></p>
+      <p class="tabular-money text-2xl font-semibold mt-2 <%= @metrics[:remaining_budget] >= 0 ? 'text-[#141824] dark:text-[#F5F2EB]' : 'text-[#BE123C] dark:text-[#FDA4AF]' %>">
+        <%= format_money(@metrics[:remaining_budget]) %>
+      </p>
+      <p class="text-[11px] text-[#64748B] dark:text-[#A39E93] mt-1.5 tabular-money">
+        <%= format('%.1f', @metrics[:overall_utilization]) %>% used
+      </p>
+    </div>
+
+    <!-- Most Active Category -->
+    <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+      <p class="text-xs font-medium text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.most_active') %></p>
+      <% if @metrics[:most_active_category] %>
+        <p class="font-editorial text-lg font-semibold text-[#141824] dark:text-[#F5F2EB] mt-2 truncate">
+          <%= @metrics[:most_active_category][:category].name %>
+        </p>
+        <p class="text-[11px] text-[#B45309] dark:text-[#EAB308] mt-1.5">
+          <%= t('dashboard.kpi.entries_count', count: @metrics[:most_active_category][:count]) %>
+        </p>
+      <% else %>
+        <p class="text-sm text-[#64748B] dark:text-[#A39E93] mt-2"><%= t('dashboard.kpi.no_activity') %></p>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- AI Financial Coach Turbo Frame -->
+  <section>
+    <%= render "dashboard/ai_coach_card", coach_brief: @coach_brief %>
+  </section>
+
+  <!-- Interactive Charts Section -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6"
+           data-controller="charts"
+           data-charts-donut-value="<%= @metrics[:donut_chart].to_json %>"
+           data-charts-trend-value="<%= @metrics[:six_month_trend].to_json %>"
+           data-charts-currency-symbol-value="<%= current_user.currency_symbol %>"
+           data-charts-income-label-value="<%= t('dashboard.charts.income_label') %>"
+           data-charts-expenses-label-value="<%= t('dashboard.charts.expenses_label') %>">
+    <!-- Donut Chart -->
+    <div class="lg:col-span-5 rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-sm">
+      <div class="mb-4">
+        <h2 class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.charts.spending_by_category') %></h2>
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.charts.spending_subtitle') %></p>
+      </div>
+      <% if @metrics[:donut_chart][:values].any? %>
+        <div class="h-72 relative">
+          <canvas data-charts-target="donutCanvas"></canvas>
+        </div>
+      <% else %>
+        <div class="h-72 flex items-center justify-center text-sm text-[#64748B] dark:text-[#A39E93] text-center">
+          <%= t('dashboard.charts.empty_chart') %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- 6-Month Trend Bar Chart -->
+    <div class="lg:col-span-7 rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-sm">
+      <div class="mb-4">
+        <h2 class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.charts.cashflow_trend') %></h2>
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.charts.cashflow_subtitle') %></p>
+      </div>
+      <div class="h-72 relative">
+        <canvas data-charts-target="trendCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Budget Health Cards -->
+  <section class="space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-editorial text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.categories_section.title') %></h2>
+      <%= link_to t('dashboard.categories_section.manage_all'), categories_path,
+          class: "text-xs font-semibold text-[#B45309] dark:text-[#EAB308] hover:underline underline-offset-4" %>
+    </div>
+
+    <% if @metrics[:category_breakdown].any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% @metrics[:category_breakdown].each do |item| %>
+          <% cat = item[:category] %>
+          <% bar_width = [item[:utilization], 100.0].min %>
+          <%= link_to category_path(cat), class: "wealth-card block rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm hover:border-[#B45309] dark:hover:border-[#EAB308]" do %>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm" style="background-color: <%= cat.color_accent %>;">
+                  <%= category_icon_svg(cat.icon, classes: "w-5 h-5") %>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-editorial text-base font-semibold text-[#141824] dark:text-[#F5F2EB] truncate"><%= cat.name %></h3>
+                  <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.categories_section.entries', count: item[:count]) %></p>
+                </div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold border <%= budget_badge_class(item[:status]) %>">
+                <%= t("dashboard.categories_section.status.#{item[:status]}") %>
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between text-xs mb-2">
+              <span class="tabular-money font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= format_money(item[:spent]) %></span>
+              <span class="tabular-money text-[#64748B] dark:text-[#A39E93]">/ <%= format_money(cat.monthly_budget) %></span>
+            </div>
+
+            <div class="h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+              <div class="h-full rounded-full budget-progress-fill <%= budget_bar_color_class(item[:status]) %>" style="width: <%= bar_width %>%;"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] mt-2">
+              <span class="tabular-money font-medium text-[#64748B] dark:text-[#A39E93]"><%= item[:utilization] %>%</span>
+              <% if item[:remaining] >= 0 %>
+                <span class="tabular-money text-[#15803D] dark:text-[#86EFAC]"><%= t('dashboard.categories_section.remaining', amount: format_money(item[:remaining])) %></span>
+              <% else %>
+                <span class="tabular-money text-[#BE123C] dark:text-[#FDA4AF]"><%= t('dashboard.categories_section.over_by', amount: format_money(item[:remaining].abs)) %></span>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="rounded-2xl border border-dashed border-[#D4CBB8] dark:border-[#3A342B] p-8 text-center text-sm text-[#64748B] dark:text-[#A39E93]">
+        <%= t('categories.empty') %>
+      </div>
+    <% end %>
+  </section>
+
+  <!-- Recent Ledger Activity -->
+  <section class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.recent.title') %></h2>
+      <%= link_to t('dashboard.recent.view_all'), transactions_path,
+          class: "text-xs font-semibold text-[#B45309] dark:text-[#EAB308] hover:underline underline-offset-4" %>
+    </div>
+
+    <% if @recent_transactions.any? %>
+      <div class="divide-y divide-[#EFE9DC] dark:divide-[#2C2822]">
+        <% @recent_transactions.each do |tx| %>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[#141824] dark:text-[#F5F2EB] truncate"><%= tx.name %></p>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-[#A39E93] mt-0.5">
+                <span class="tabular-money"><%= I18n.l(tx.occurred_at.to_date, format: '%d %b %Y') %></span>
+                <% tx.categories.each do |cat| %>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-[#FAF7F2] dark:bg-[#121110] border border-[#E7E0D3] dark:border-[#2C2822]">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: <%= cat.color_accent %>;"></span>
+                    <%= cat.name %>
+                  </span>
+                <% end %>
+              </div>
+            </div>
+            <span class="tabular-money text-sm font-semibold shrink-0 <%= tx.income? ? 'text-[#15803D] dark:text-[#86EFAC]' : 'text-[#141824] dark:text-[#F5F2EB]' %>">
+              <%= tx.income? ? '+' : '-' %><%= format_money(tx.amount) %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-[#64748B] dark:text-[#A39E93] py-6 text-center"><%= t('dashboard.recent.empty') %></p>
+    <% end %>
+  </section>
+</div>

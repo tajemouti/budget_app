@@ -1,23 +1,8 @@
-<div class="container">
-	<div class="back">
-		<%= link_to "<", categories_path %>
-	</div>
+<% content_for :title, t('categories.new_title') %>
 
-	<h2 class="list blue">NEW CATEGORY</h2>
-
-  <div class="sub-container">
-		<%= form_with model: @category do |form| %>
-    	<div>
-      	<%= form.label :name %><br>
-      	<%= form.text_field :name, placeholder: "Category name", class: "field", required: true %>
-    	</div>
-    	<div>
-      	<%= form.label :icon %><br>
-      	<%= form.text_field :icon, placeholder: "Icon link", class: "field", required: true %>
-    	</div>
-			<div class="add-item">
-    		<%= form.submit "ADD CATEGORY", class: "add" %>
-			</div>
-  	<% end %>
-	</div>
+<div class="max-w-xl mx-auto px-4 sm:px-6 py-10">
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 sm:p-8 shadow-sm">
+    <h1 class="font-editorial text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB] mb-6"><%= t('categories.new_title') %></h1>
+    <%= render "form", category: @category %>
+  </div>
 </div>

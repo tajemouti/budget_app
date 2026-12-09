@@ -1,0 +1,54 @@
+<%= form_with model: category, class: "space-y-5" do |f| %>
+  <% if category.errors.any? %>
+    <div class="rounded-xl border border-[#BE123C]/30 bg-[#BE123C]/10 p-4 text-xs text-[#BE123C] dark:text-[#FDA4AF]">
+      <ul class="list-disc pl-4 space-y-1">
+        <% category.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, t('categories.form.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+    <%= f.text_field :name, required: true, placeholder: t('categories.form.name_placeholder'),
+        class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+  </div>
+
+  <div>
+    <%= f.label :monthly_budget, "#{t('categories.form.monthly_budget')} (#{current_currency})", class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+    <%= f.number_field :monthly_budget, step: "0.01", min: 0, required: true,
+        class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm tabular-money text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+  </div>
+
+  <div>
+    <p class="block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-2"><%= t('categories.form.icon') %></p>
+    <div class="grid grid-cols-6 gap-2">
+      <% Category::ICON_PRESETS.each do |icon_key| %>
+        <label class="cursor-pointer">
+          <%= f.radio_button :icon, icon_key, class: "peer sr-only" %>
+          <span class="flex items-center justify-center h-11 rounded-xl border border-[#E7E0D3] dark:border-[#2C2822] bg-[#FAF7F2] dark:bg-[#121110] text-[#475569] dark:text-[#B8B2A6] peer-checked:border-[#B45309] peer-checked:bg-[#B45309]/10 peer-checked:text-[#B45309] dark:peer-checked:text-[#EAB308] transition-colors">
+            <%= category_icon_svg(icon_key, classes: "w-5 h-5") %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <p class="block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-2"><%= t('categories.form.color') %></p>
+    <div class="flex flex-wrap gap-2.5">
+      <% Category::COLOR_PRESETS.each do |hex| %>
+        <label class="cursor-pointer">
+          <%= f.radio_button :color_accent, hex, class: "peer sr-only" %>
+          <span class="block w-8 h-8 rounded-full ring-2 ring-transparent peer-checked:ring-[#141824] dark:peer-checked:ring-[#F5F2EB] ring-offset-2 ring-offset-white dark:ring-offset-[#1C1A17] transition-all" style="background-color: <%= hex %>;"></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-3 pt-3">
+    <%= link_to t('categories.form.cancel'), categories_path, class: "px-4 py-2.5 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#141824] dark:hover:text-[#F5F2EB]" %>
+    <%= f.submit t('categories.form.save'), class: "px-5 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm cursor-pointer" %>
+  </div>
+<% end %>

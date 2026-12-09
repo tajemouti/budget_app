@@ -1,0 +1,41 @@
+<footer class="mt-16 border-t border-[#E7E0D3] dark:border-[#2C2822] bg-white/70 dark:bg-[#171512]/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B] dark:text-[#A39E93]">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <span class="font-medium text-[#141824] dark:text-[#F5F2EB]"><%= t('footer.designed_by') %></span>
+      <span aria-hidden="true">•</span>
+      <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-[#B45309] dark:hover:text-[#EAB308] underline underline-offset-4 transition-colors">
+        <%= t('footer.portfolio') %>
+      </a>
+      <span aria-hidden="true">•</span>
+      <a href="https://github.com/tajemouti" target="_blank" rel="noopener noreferrer" class="hover:text-[#B45309] dark:hover:text-[#EAB308] underline underline-offset-4 transition-colors">
+        <%= t('footer.github') %>
+      </a>
+    </div>
+
+    <!-- PWA Install Button + Upward Popover -->
+    <div class="relative" data-controller="pwa-install">
+      <div data-pwa-install-target="popover"
+           class="hidden absolute right-0 bottom-11 w-72 rounded-xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-4 shadow-xl text-left z-50">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="font-editorial text-sm font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('footer.install_title') %></h4>
+          <button type="button" data-action="click->pwa-install#closePopover" class="text-[#64748B] hover:text-[#141824] dark:hover:text-[#F5F2EB] text-xs cursor-pointer" aria-label="<%= t('footer.close') %>">✕</button>
+        </div>
+        <p class="text-xs text-[#475569] dark:text-[#B8B2A6] mb-2"><%= t('footer.install_desc') %></p>
+        <ul class="space-y-1 text-[11px] text-[#64748B] dark:text-[#A39E93]">
+          <li>• <%= t('footer.install_ios') %></li>
+          <li>• <%= t('footer.install_desktop') %></li>
+        </ul>
+      </div>
+
+      <button type="button"
+              data-pwa-install-target="button"
+              data-action="click->pwa-install#install"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E0D3] dark:border-[#2C2822] bg-[#FAF7F2] dark:bg-[#1C1A17] text-[#141824] dark:text-[#F5F2EB] hover:border-[#B45309] dark:hover:border-[#EAB308] font-medium transition-colors cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-[#B45309] dark:text-[#EAB308]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        <span><%= t('footer.install_app') %></span>
+      </button>
+    </div>
+  </div>
+</footer>

@@ -1,28 +1,46 @@
-<div class="container">
-  <h2 class="list blue">Sign up</h2>
+<% content_for :title, t('auth.sign_up_title') %>
 
-  <div class="sub-container">
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+<div class="max-w-md mx-auto px-4 sm:px-6 py-14">
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-7 sm:p-8 shadow-lg shadow-[#141824]/5 space-y-6">
+    <div class="text-center">
+      <h1 class="font-editorial text-3xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('auth.sign_up_title') %></h1>
+      <p class="text-xs text-[#64748B] dark:text-[#A39E93] mt-1.5"><%= t('auth.sign_up_subtitle') %></p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-4" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
-      <%= f.label :name %><br />
-      <%= f.text_field :name, autofocus: true, class: "field", required: true %>
-
-      <%= f.label :email %><br />
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field", required: true %>
-
-      <%= f.label :password %>
-        <% if @minimum_password_length %>
-          <em>(<%= @minimum_password_length %> characters minimum)</em>
-        <% end %><br />
-      <%= f.password_field :password, autocomplete: "new-password", class: "field", required: true %>
-
-      <%= f.label :password_confirmation %><br />
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field", required: true %>
-
-      <div class="add-item">
-        <%= f.submit "Sign up", class: "add" %>
+      <div>
+        <%= f.label :name, t('auth.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+        <%= f.text_field :name, autofocus: true, required: true,
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
       </div>
+
+      <div>
+        <%= f.label :email, t('auth.email'), class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+        <%= f.email_field :email, autocomplete: "email", required: true,
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+      </div>
+
+      <div>
+        <%= f.label :password, t('auth.password'), class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+        <%= f.password_field :password, autocomplete: "new-password", required: true,
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, t('auth.password_confirmation'), class: "block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93] mb-1.5" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true,
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-4 py-2.5 text-sm text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+      </div>
+
+      <%= f.submit t('auth.submit_sign_up'),
+          class: "w-full py-2.5 px-4 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-sm font-semibold shadow-sm cursor-pointer transition-colors" %>
     <% end %>
+
+    <p class="text-center text-xs text-[#64748B] dark:text-[#A39E93]">
+      <%= t('auth.have_account') %>
+      <%= link_to t('nav.sign_in'), new_user_session_path, class: "font-semibold text-[#B45309] dark:text-[#EAB308] hover:underline" %>
+    </p>
   </div>
 </div>
