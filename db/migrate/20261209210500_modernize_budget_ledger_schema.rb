@@ -1,4 +1,4 @@
-class ModernizeAureliaLedgerSchema < ActiveRecord::Migration[7.2]
+class ModernizeBudgetLedgerSchema < ActiveRecord::Migration[7.2]
   def up
     add_column :users, :currency, :string, default: 'USD', null: false
     add_column :users, :locale, :string, default: 'en', null: false

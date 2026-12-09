@@ -71,7 +71,7 @@ class AiFinancialCoachService
     end.join("\n")
 
     <<~PROMPT
-      You are Aurelia Ledger's Private Wealth Financial Coach. Respond strictly in #{lang_label}.
+      You are Budget Ledger's Private Wealth Financial Coach. Respond strictly in #{lang_label}.
       Analyze this monthly snapshot for #{@user.name} (currency: #{@user.currency}):
       - Monthly Income: #{symbol}#{format('%.2f', @metrics[:total_income])}
       - Monthly Expenses: #{symbol}#{format('%.2f', @metrics[:total_spent])}

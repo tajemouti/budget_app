@@ -1,4 +1,4 @@
-const CACHE_NAME = "aurelia-ledger-v1";
+const CACHE_NAME = "budget-ledger-v1";
 const STATIC_ASSETS = [
   "/favicon.svg",
   "/manifest.webmanifest",

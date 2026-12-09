@@ -8,7 +8,7 @@
 
 <div align="center">
 
-# Aurelia Ledger — Smart Budget & Private Wealth Manager
+# Budget Ledger — Smart Personal Finance & Private Wealth Manager
 
 **A modern, full-stack Ruby on Rails + PostgreSQL personal finance platform styled with Tailwind CSS, Hotwire (Turbo & Stimulus), interactive Chart.js analytics, CSV export, bilingual EN/FR i18n, PWA support, and a server-side AI Financial Coach.**
 
@@ -34,9 +34,9 @@
 
 ## About the Project
 
-**Aurelia Ledger** is a production-grade modernization of the original student Budget App into an editorial **Private Wealth Ivory & Vault Gold** fintech application. Designed for clarity, security, and instant evaluation:
+**Budget Ledger** is a production-grade modernization of the original student Budget App into an editorial **Private Wealth Ivory & Vault Gold** fintech application. Designed for clarity, security, and instant evaluation:
 
-- **One-Click Live Demo Account:** Reviewers can sign in with a single click (`POST /demo_session`) into a pre-seeded account (`demo@aurelialedger.app`) featuring 6 budget categories and 39 realistic multi-month income and expense records.
+- **One-Click Live Demo Account:** Reviewers can sign in with a single click (`POST /demo_session`) into a pre-seeded account (`demo@budgetledger.app`) featuring 6 budget categories and 39 realistic multi-month income and expense records.
 - **Strict Per-User Data Isolation:** Every category, transaction, and analytics query is strictly scoped to `current_user` with PostgreSQL indexes and zero N+1 SQL aggregations.
 
 ### Tech Stack

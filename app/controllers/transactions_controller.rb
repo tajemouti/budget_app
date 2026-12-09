@@ -12,7 +12,7 @@ class TransactionsController < ApplicationController
       format.csv do
         send_data(
           Payment.to_csv(@transactions),
-          filename: "aurelia-ledger-transactions-#{Date.current}.csv",
+          filename: "budget-ledger-transactions-#{Date.current}.csv",
           type: 'text/csv; charset=utf-8'
         )
       end

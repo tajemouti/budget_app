@@ -5,7 +5,7 @@ RSpec.describe 'Splash & Demo Session', type: :request do
     it 'renders the landing page for guests with a Try Live Demo Account CTA' do
       get unauthenticated_root_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('Aurelia Ledger')
+      expect(response.body).to include('Budget Ledger')
       expect(response.body).to include('Try Live Demo Account')
     end
   end

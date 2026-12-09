@@ -9,9 +9,9 @@ export default class extends Controller {
 
   toggle() {
     const isDark = document.documentElement.classList.toggle("dark")
-    localStorage.setItem("aurelia-theme", isDark ? "dark" : "light")
+    localStorage.setItem("budget-ledger-theme", isDark ? "dark" : "light")
     this.syncIcons()
-    window.dispatchEvent(new CustomEvent("aurelia:theme-changed", { detail: { dark: isDark } }))
+    window.dispatchEvent(new CustomEvent("budget-ledger:theme-changed", { detail: { dark: isDark } }))
   }
 
   syncIcons() {

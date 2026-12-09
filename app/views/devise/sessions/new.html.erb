@@ -11,6 +11,7 @@
     <div class="rounded-xl border border-[#B45309]/25 bg-[#B45309]/5 dark:bg-[#EAB308]/10 p-4 text-center space-y-2.5">
       <p class="text-[11px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#EAB308]"><%= t('auth.or_demo') %></p>
       <%= button_to t('splash.cta_demo'), demo_session_path, method: :post,
+          data: { loader_immediate: true },
           class: "w-full py-2.5 px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer" %>
     </div>
 

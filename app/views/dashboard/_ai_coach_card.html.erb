@@ -1,88 +1,116 @@
 <%= turbo_frame_tag "ai_coach_panel" do %>
-  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-gradient-to-br from-white via-[#FAF7F2] to-[#F5EFE3] dark:from-[#1C1A17] dark:via-[#191714] dark:to-[#14120F] p-6 shadow-sm">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E7E0D3] dark:border-[#2C2822]">
+  <div class="relative rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-gradient-to-br from-white via-[#FAF7F2] to-[#F5EFE3] dark:from-[#1C1A17] dark:via-[#191714] dark:to-[#14120F] p-6 shadow-sm overflow-hidden">
+    <!-- Gold-Tinted Shimmer Skeleton shown automatically when Turbo Frame is busy -->
+    <div class="ai-coach-skeleton absolute inset-0 z-20 flex-col justify-center gap-4 bg-[#FAF7F2]/90 dark:bg-[#1C1A17]/92 backdrop-blur-[2px] p-6" aria-live="polite">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-[#141824] dark:bg-[#D97706] text-[#FDE68A] dark:text-[#121110] flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
-          </svg>
+        <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+          <div class="vault-ring-spin absolute inset-0 rounded-full border-2 border-transparent border-t-[#B45309] border-r-[#F59E0B] dark:border-t-[#EAB308]"></div>
+          <span class="w-2 h-2 rounded-full bg-[#B45309] dark:bg-[#EAB308]"></span>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h2 class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.coach.title') %></h2>
-            <% if coach_brief[:source] == 'ai' %>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#B45309]/15 text-[#B45309] dark:bg-[#EAB308]/20 dark:text-[#FDE68A] border border-[#B45309]/25">
-                <%= t('dashboard.coach.badge_ai') %>
-              </span>
-            <% else %>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#141824]/10 text-[#141824] dark:bg-[#F5F2EB]/10 dark:text-[#D6D1C7] border border-[#141824]/15 dark:border-[#F5F2EB]/15">
-                <%= t('dashboard.coach.badge_engine') %>
-              </span>
-            <% end %>
-          </div>
-          <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.coach.subtitle') %></p>
+          <p class="font-editorial text-base font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.coach.analyzing') %></p>
+          <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('loader.coach_analyzing') %></p>
         </div>
       </div>
-
-      <%= button_to ai_insights_path, method: :post,
-          data: { turbo_submits_with: t('dashboard.coach.analyzing') },
-          class: "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer" do %>
-        <span><%= t('dashboard.coach.refresh_button') %></span>
-      <% end %>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="h-4 w-3/4 rounded-lg gold-shimmer-line"></div>
+          <div class="h-3 w-full rounded-lg gold-shimmer-line"></div>
+          <div class="h-3 w-5/6 rounded-lg gold-shimmer-line"></div>
+        </div>
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="h-9 w-full rounded-xl gold-shimmer-line"></div>
+          <div class="h-9 w-full rounded-xl gold-shimmer-line"></div>
+          <div class="h-9 w-11/12 rounded-xl gold-shimmer-line"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5">
-      <!-- Health Score + Summary -->
-      <div class="lg:col-span-5 space-y-3">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-2xl border-2 border-[#B45309] dark:border-[#EAB308] bg-white dark:bg-[#121110] flex flex-col items-center justify-center shrink-0">
-            <span class="tabular-money text-2xl font-bold text-[#141824] dark:text-[#F5F2EB] leading-none"><%= coach_brief[:health_score] %></span>
-            <span class="text-[9px] uppercase tracking-wider text-[#64748B] dark:text-[#A39E93]">/ 100</span>
+    <div class="ai-coach-content">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E7E0D3] dark:border-[#2C2822]">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#141824] dark:bg-[#D97706] text-[#FDE68A] dark:text-[#121110] flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+            </svg>
           </div>
           <div>
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.coach.health_score') %></p>
-            <p class="font-editorial text-lg font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= coach_brief[:verdict] %></p>
+            <div class="flex items-center gap-2">
+              <h2 class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('dashboard.coach.title') %></h2>
+              <% if coach_brief[:source] == 'ai' %>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#B45309]/15 text-[#B45309] dark:bg-[#EAB308]/20 dark:text-[#FDE68A] border border-[#B45309]/25">
+                  <%= t('dashboard.coach.badge_ai') %>
+                </span>
+              <% else %>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#141824]/10 text-[#141824] dark:bg-[#F5F2EB]/10 dark:text-[#D6D1C7] border border-[#141824]/15 dark:border-[#F5F2EB]/15">
+                  <%= t('dashboard.coach.badge_engine') %>
+                </span>
+              <% end %>
+            </div>
+            <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.coach.subtitle') %></p>
           </div>
         </div>
-        <p class="text-sm text-[#334155] dark:text-[#D6D1C7] leading-relaxed">
-          <%= coach_brief[:summary] %>
-        </p>
 
-        <!-- Overspent Alerts -->
-        <div class="pt-2">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#BE123C] dark:text-[#FDA4AF] mb-2">
-            <%= t('dashboard.coach.alerts_heading') %>
-          </p>
-          <% if coach_brief[:overspent_alerts].any? %>
-            <ul class="space-y-1.5">
-              <% coach_brief[:overspent_alerts].each do |alert_text| %>
-                <li class="text-xs text-[#BE123C] dark:text-[#FDA4AF] bg-[#BE123C]/10 border border-[#BE123C]/20 rounded-lg px-3 py-2">
-                  <%= alert_text %>
-                </li>
-              <% end %>
-            </ul>
-          <% else %>
-            <p class="text-xs text-[#15803D] dark:text-[#86EFAC] bg-[#15803D]/10 border border-[#15803D]/20 rounded-lg px-3 py-2">
-              <%= t('dashboard.coach.no_alerts') %>
-            </p>
-          <% end %>
-        </div>
+        <%= button_to ai_insights_path, method: :post,
+            data: { turbo_submits_with: t('dashboard.coach.analyzing') },
+            class: "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#B45309] hover:bg-[#92400E] disabled:opacity-60 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer" do %>
+          <span><%= t('dashboard.coach.refresh_button') %></span>
+        <% end %>
       </div>
 
-      <!-- Actionable Tips -->
-      <div class="lg:col-span-7">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#EAB308] mb-3">
-          <%= t('dashboard.coach.tips_heading') %>
-        </p>
-        <div class="space-y-2.5">
-          <% coach_brief[:actionable_tips].each_with_index do |tip, idx| %>
-            <div class="flex items-start gap-3 rounded-xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white/80 dark:bg-[#121110]/70 p-3.5">
-              <span class="w-6 h-6 rounded-full bg-[#141824] dark:bg-[#D97706] text-[#FAF7F2] dark:text-[#121110] text-xs font-mono font-semibold flex items-center justify-center shrink-0">
-                <%= idx + 1 %>
-              </span>
-              <p class="text-xs sm:text-sm text-[#334155] dark:text-[#D6D1C7] leading-relaxed"><%= tip %></p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5">
+        <!-- Health Score + Summary -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl border-2 border-[#B45309] dark:border-[#EAB308] bg-white dark:bg-[#121110] flex flex-col items-center justify-center shrink-0">
+              <span class="tabular-money text-2xl font-bold text-[#141824] dark:text-[#F5F2EB] leading-none"><%= coach_brief[:health_score] %></span>
+              <span class="text-[9px] uppercase tracking-wider text-[#64748B] dark:text-[#A39E93]">/ 100</span>
             </div>
-          <% end %>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.coach.health_score') %></p>
+              <p class="font-editorial text-lg font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= coach_brief[:verdict] %></p>
+            </div>
+          </div>
+          <p class="text-sm text-[#334155] dark:text-[#D6D1C7] leading-relaxed">
+            <%= coach_brief[:summary] %>
+          </p>
+
+          <!-- Overspent Alerts -->
+          <div class="pt-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#BE123C] dark:text-[#FDA4AF] mb-2">
+              <%= t('dashboard.coach.alerts_heading') %>
+            </p>
+            <% if coach_brief[:overspent_alerts].any? %>
+              <ul class="space-y-1.5">
+                <% coach_brief[:overspent_alerts].each do |alert_text| %>
+                  <li class="text-xs text-[#BE123C] dark:text-[#FDA4AF] bg-[#BE123C]/10 border border-[#BE123C]/20 rounded-lg px-3 py-2">
+                    <%= alert_text %>
+                  </li>
+                <% end %>
+              </ul>
+            <% else %>
+              <p class="text-xs text-[#15803D] dark:text-[#86EFAC] bg-[#15803D]/10 border border-[#15803D]/20 rounded-lg px-3 py-2">
+                <%= t('dashboard.coach.no_alerts') %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Actionable Tips -->
+        <div class="lg:col-span-7">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#EAB308] mb-3">
+            <%= t('dashboard.coach.tips_heading') %>
+          </p>
+          <div class="space-y-2.5">
+            <% coach_brief[:actionable_tips].each_with_index do |tip, idx| %>
+              <div class="flex items-start gap-3 rounded-xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white/80 dark:bg-[#121110]/70 p-3.5">
+                <span class="w-6 h-6 rounded-full bg-[#141824] dark:bg-[#D97706] text-[#FAF7F2] dark:text-[#121110] text-xs font-mono font-semibold flex items-center justify-center shrink-0">
+                  <%= idx + 1 %>
+                </span>
+                <p class="text-xs sm:text-sm text-[#334155] dark:text-[#D6D1C7] leading-relaxed"><%= tip %></p>
+              </div>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>

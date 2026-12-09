@@ -1,4 +1,4 @@
-# Idempotent seed for Aurelia Ledger demo account & realistic multi-month financial data
+# Idempotent seed for Budget Ledger demo account & realistic multi-month financial data
 demo_user = User.find_or_initialize_by(email: User::DEMO_EMAIL)
 demo_user.assign_attributes(
   name: 'Claire Moreau',
@@ -6,8 +6,8 @@ demo_user.assign_attributes(
   locale: 'en'
 )
 if demo_user.new_record?
-  demo_user.password = 'AureliaDemo2026!'
-  demo_user.password_confirmation = 'AureliaDemo2026!'
+  demo_user.password = 'BudgetLedger2026!'
+  demo_user.password_confirmation = 'BudgetLedger2026!'
 end
 demo_user.save!
 
@@ -151,4 +151,4 @@ transactions_data.each do |tx|
   CategoryPayment.find_or_create_by!(category: category, payment: payment) if category
 end
 
-puts "Seeded Aurelia Ledger demo account (#{demo_user.email}) with #{demo_user.categories.count} categories and #{demo_user.payments.count} transactions."
+puts "Seeded Budget Ledger demo account (#{demo_user.email}) with #{demo_user.categories.count} categories and #{demo_user.payments.count} transactions."

@@ -49,6 +49,8 @@
 
   <div class="flex items-center justify-end gap-3 pt-3">
     <%= link_to t('categories.form.cancel'), categories_path, class: "px-4 py-2.5 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#141824] dark:hover:text-[#F5F2EB]" %>
-    <%= f.submit t('categories.form.save'), class: "px-5 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm cursor-pointer" %>
+    <%= f.submit t('categories.form.save'),
+        data: { turbo_submits_with: "#{t('categories.form.save')}…" },
+        class: "px-5 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] disabled:opacity-60 text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm cursor-pointer transition-opacity" %>
   </div>
 <% end %>

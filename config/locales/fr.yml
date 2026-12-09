@@ -1,6 +1,6 @@
 fr:
   app:
-    name: "Aurelia Ledger"
+    name: "Budget Ledger"
     tagline: "Gestion Budgétaire & Patrimoine Privé"
     short_desc: "Clarté financière éditoriale propulsée par PostgreSQL et un coach IA."
   nav:
@@ -14,7 +14,7 @@ fr:
     demo_badge: "Démo active"
     toggle_theme: "Changer de thème"
   flash:
-    demo_signed_in: "Bienvenue sur le compte démo en direct d'Aurelia Ledger."
+    demo_signed_in: "Bienvenue sur le compte démo en direct de Budget Ledger."
     currency_updated: "Devise d'affichage mise à jour en %{currency}."
     category_created: "Catégorie créée avec succès."
     category_updated: "Catégorie mise à jour avec succès."
@@ -166,18 +166,22 @@ fr:
     submit_sign_in: "Se connecter"
     submit_sign_up: "Créer mon compte"
     or_demo: "Ou explorer immédiatement"
-    no_account: "Nouveau sur Aurelia Ledger ?"
+    no_account: "Nouveau sur Budget Ledger ?"
     have_account: "Déjà un compte ?"
   footer:
     designed_by: "Conçu et développé par Ajrass Tajemouti"
     portfolio: "Portfolio"
     github: "GitHub"
     install_app: "Installer l'app"
-    install_title: "Installer Aurelia Ledger"
-    install_desc: "Ajoutez Aurelia Ledger à votre écran d'accueil ou bureau pour un accès autonome."
+    install_title: "Installer Budget Ledger"
+    install_desc: "Ajoutez Budget Ledger à votre écran d'accueil ou bureau pour un accès autonome."
     install_ios: "iOS Safari : Touchez Partager → Sur l'écran d'accueil."
     install_desktop: "Chrome / Edge : Cliquez sur l'icône Installer dans la barre d'adresse."
     close: "Fermer"
+  loader:
+    loading: "Ouverture de votre grand livre…"
+    waking_server: "Réveil du serveur en cours… L'instance Render prend quelques secondes à démarrer."
+    coach_analyzing: "Analyse de vos enveloppes mensuelles et ratios 50/30/20…"
   date:
     abbr_month_names: [~, Jan, Fév, Mar, Avr, Mai, Juin, Juil, Aoû, Sep, Oct, Nov, Déc]
     month_names: [~, Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août, Septembre, Octobre, Novembre, Décembre]

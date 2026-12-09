@@ -21,6 +21,7 @@
         <!-- Primary CTAs -->
         <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <%= button_to demo_session_path, method: :post,
+              data: { loader_immediate: true },
               class: "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] font-semibold text-sm shadow-lg shadow-[#141824]/15 transition-all cursor-pointer" do %>
             <span><%= t('splash.cta_demo') %></span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

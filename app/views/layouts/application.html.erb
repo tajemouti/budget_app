@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>" class="h-full scroll-smooth">
   <head>
-    <title><%= content_for?(:title) ? "#{yield(:title)} — Aurelia Ledger" : "Aurelia Ledger — #{t('app.tagline')}" %></title>
+    <title><%= content_for?(:title) ? "#{yield(:title)} — Budget Ledger" : "Budget Ledger — #{t('app.tagline')}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= t('app.short_desc') %>">
     <meta name="theme-color" content="#141824">
@@ -14,7 +14,7 @@
 
     <script>
       (function() {
-        var saved = localStorage.getItem("aurelia-theme");
+        var saved = localStorage.getItem("budget-ledger-theme");
         if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }
@@ -31,9 +31,10 @@
   </head>
 
   <body class="min-h-full flex flex-col bg-[#FAF7F2] dark:bg-[#121110] text-[#141824] dark:text-[#F5F2EB] transition-colors duration-200">
+    <%= render "shared/loader" %>
     <%= render "shared/navbar" %>
 
-    <main class="flex-1 w-full">
+    <main class="flex-1 w-full page-fade-in">
       <%= render "shared/flash" %>
       <%= yield %>
     </main>

@@ -1,0 +1,37 @@
+<div id="global-branded-loader"
+     data-turbo-permanent
+     data-controller="loader"
+     data-loader-default-message-value="<%= t('loader.loading') %>"
+     data-loader-waking-message-value="<%= t('loader.waking_server') %>"
+     data-loader-target="overlay"
+     aria-hidden="true"
+     role="status"
+     aria-live="polite"
+     class="hidden fixed inset-0 z-50 items-center justify-center bg-[#FAF7F2]/80 dark:bg-[#121110]/85 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 px-4">
+  <div class="w-full max-w-sm rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white/95 dark:bg-[#1C1A17]/95 p-7 shadow-2xl shadow-[#141824]/10 text-center space-y-5">
+    <!-- Animated Gold Vault-Ring + BL Emblem -->
+    <div class="relative mx-auto w-20 h-20 flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full border-2 border-[#E7E0D3] dark:border-[#2C2822]"></div>
+      <div class="vault-ring-spin absolute inset-0 rounded-full border-2 border-transparent border-t-[#B45309] border-r-[#F59E0B] dark:border-t-[#EAB308] dark:border-r-[#FDE68A]"></div>
+      <img src="/favicon.svg" alt="Budget Ledger" class="vault-emblem-pulse w-11 h-11 rounded-xl shadow-sm">
+    </div>
+
+    <div class="space-y-2">
+      <p class="font-editorial text-xl font-semibold tracking-tight text-[#141824] dark:text-[#F5F2EB]">
+        <%= t('app.name') %>
+      </p>
+      <p data-loader-target="message" class="text-xs sm:text-sm text-[#475569] dark:text-[#B8B2A6] leading-relaxed">
+        <%= t('loader.loading') %>
+      </p>
+      <div data-loader-target="wakeupBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#D97706]/10 text-[#B45309] dark:bg-[#EAB308]/15 dark:text-[#FDE68A] border border-[#D97706]/25">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D97706] dark:bg-[#EAB308] animate-pulse"></span>
+        <span>Render Cold Start</span>
+      </div>
+    </div>
+
+    <!-- Subtle Indeterminate Gold Progress Pulse -->
+    <div class="h-1.5 w-full rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+      <div class="loader-progress-bar h-full w-2/5 rounded-full bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#F59E0B]"></div>
+    </div>
+  </div>
+</div>

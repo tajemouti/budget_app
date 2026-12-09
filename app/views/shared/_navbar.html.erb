@@ -3,9 +3,9 @@
     <!-- Brand -->
     <div class="flex items-center gap-6">
       <%= link_to(user_signed_in? ? dashboard_path : unauthenticated_root_path, class: "flex items-center gap-2.5 group") do %>
-        <img src="/favicon.svg" alt="Aurelia Ledger" class="w-8 h-8 rounded-lg shadow-sm group-hover:scale-105 transition-transform">
+        <img src="/favicon.svg" alt="Budget Ledger" class="w-8 h-8 rounded-lg shadow-sm group-hover:scale-105 transition-transform">
         <div class="flex flex-col leading-none">
-          <span class="font-editorial text-lg font-semibold tracking-tight text-[#141824] dark:text-[#F5F2EB]">Aurelia Ledger</span>
+          <span class="font-editorial text-lg font-semibold tracking-tight text-[#141824] dark:text-[#F5F2EB]">Budget Ledger</span>
           <% if user_signed_in? && current_user.demo_account? %>
             <span class="text-[10px] font-semibold uppercase tracking-widest text-[#B45309] dark:text-[#EAB308] mt-0.5"><%= t('nav.demo_badge') %></span>
           <% end %>
@@ -72,6 +72,7 @@
         <%= link_to t('nav.sign_in'), new_user_session_path,
             class: "hidden sm:inline-block px-3 py-1.5 rounded-lg text-xs font-semibold text-[#141824] dark:text-[#F5F2EB] hover:text-[#B45309] transition-colors" %>
         <%= button_to t('nav.try_demo'), demo_session_path, method: :post,
+            data: { loader_immediate: true },
             class: "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] hover:bg-[#92400E] text-white shadow-sm transition-colors cursor-pointer" %>
       <% end %>
     </div>

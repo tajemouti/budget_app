@@ -26,6 +26,13 @@
   }
 }
 
+/* Burnished Gold Turbo Progress Bar */
+.turbo-progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #B45309 0%, #D97706 50%, #F59E0B 100%);
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.55);
+}
+
 .tabular-money {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -57,4 +64,82 @@
 
 .guilloche-bg {
   background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B45309' stroke-opacity='0.09' stroke-width='0.75'%3E%3Ccircle cx='60' cy='60' r='52'/%3E%3Ccircle cx='60' cy='60' r='38'/%3E%3Ccircle cx='60' cy='60' r='24'/%3E%3Cpath d='M0 60h120M60 0v120'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Branded Loader & Shimmer Animations */
+@keyframes vault-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vault-emblem-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.95); opacity: 0.85; }
+}
+
+@keyframes gold-indeterminate {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(65%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-fade-in {
+  animation: page-fade-in 240ms ease-out;
+}
+
+.vault-ring-spin {
+  animation: vault-spin 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.vault-emblem-pulse {
+  animation: vault-emblem-pulse 2s ease-in-out infinite;
+}
+
+.loader-progress-bar {
+  animation: gold-indeterminate 1.6s ease-in-out infinite;
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(90deg, rgba(180, 83, 9, 0.08) 25%, rgba(217, 119, 6, 0.22) 50%, rgba(180, 83, 9, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: gold-shimmer 1.5s linear infinite;
+}
+
+/* AI Financial Coach Turbo Frame Busy Shimmer */
+turbo-frame#ai_coach_panel .ai-coach-skeleton {
+  display: none;
+}
+
+turbo-frame#ai_coach_panel[busy] .ai-coach-skeleton {
+  display: flex;
+}
+
+turbo-frame#ai_coach_panel[busy] .ai-coach-content {
+  opacity: 0.25;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-ring-spin,
+  .vault-emblem-pulse,
+  .loader-progress-bar,
+  .gold-shimmer-line,
+  .page-fade-in {
+    animation: none;
+  }
+
+  .wealth-card::after,
+  .budget-progress-fill {
+    transition: none;
+  }
 }

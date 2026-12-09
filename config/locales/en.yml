@@ -1,6 +1,6 @@
 en:
   app:
-    name: "Aurelia Ledger"
+    name: "Budget Ledger"
     tagline: "Private Wealth & Smart Budget Management"
     short_desc: "Editorial personal finance clarity powered by PostgreSQL and AI coaching."
   nav:
@@ -14,7 +14,7 @@ en:
     demo_badge: "Live Demo"
     toggle_theme: "Toggle Theme"
   flash:
-    demo_signed_in: "Welcome to the Aurelia Ledger live demo account."
+    demo_signed_in: "Welcome to the Budget Ledger live demo account."
     currency_updated: "Display currency updated to %{currency}."
     category_created: "Category created successfully."
     category_updated: "Category updated successfully."
@@ -166,18 +166,22 @@ en:
     submit_sign_in: "Sign In"
     submit_sign_up: "Create Account"
     or_demo: "Or explore immediately"
-    no_account: "New to Aurelia Ledger?"
+    no_account: "New to Budget Ledger?"
     have_account: "Already have an account?"
   footer:
     designed_by: "Designed & Built by Ajrass Tajemouti"
     portfolio: "Portfolio"
     github: "GitHub"
     install_app: "Install App"
-    install_title: "Install Aurelia Ledger"
-    install_desc: "Add Aurelia Ledger to your home screen or desktop for instant standalone access."
+    install_title: "Install Budget Ledger"
+    install_desc: "Add Budget Ledger to your home screen or desktop for instant standalone access."
     install_ios: "iOS Safari: Tap Share → Add to Home Screen."
     install_desktop: "Chrome / Edge: Click the Install icon in your address bar."
     close: "Close"
+  loader:
+    loading: "Opening your ledger…"
+    waking_server: "Waking up the server… Render free instances take a few seconds to start."
+    coach_analyzing: "Reviewing your monthly envelopes and 50/30/20 ratios…"
   date:
     abbr_month_names: [~, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
     month_names: [~, January, February, March, April, May, June, July, August, September, October, November, December]

@@ -12,12 +12,12 @@ export default class extends Controller {
 
   connect() {
     this.boundThemeChange = () => this.renderCharts()
-    window.addEventListener("aurelia:theme-changed", this.boundThemeChange)
+    window.addEventListener("budget-ledger:theme-changed", this.boundThemeChange)
     this.waitForChartAndRender()
   }
 
   disconnect() {
-    window.removeEventListener("aurelia:theme-changed", this.boundThemeChange)
+    window.removeEventListener("budget-ledger:theme-changed", this.boundThemeChange)
     this.destroyCharts()
   }
 

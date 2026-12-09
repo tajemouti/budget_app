@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  DEMO_EMAIL = 'demo@aurelialedger.app'.freeze
+  DEMO_EMAIL = 'demo@budgetledger.app'.freeze
   SUPPORTED_CURRENCIES = %w[USD EUR MAD CAD].freeze
   SUPPORTED_LOCALES = %w[en fr].freeze
   CURRENCY_SYMBOLS = {
