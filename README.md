@@ -1,118 +1,125 @@
+<p align="center">
+  <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer">
+    <img src="public/brand/ajrass-logo-3d.svg" alt="Ajrass Tajemouti 3D Brand Logo" width="120" />
+  </a>
+</p>
+
 <a name="readme-top"></a>
 
-# 📗 Table of Contents
+<div align="center">
 
-- [📖 About the Project](#about-project)
-  - [🛠 Built With](#built-with)
-    - [Tech Stack](#tech-stack)
-    - [Key Features](#key-features)
-  - [🚀 Live Demo](#live-demo)
-- [💻 Getting Started](#getting-started)
-  - [Setup](#setup)
+# Aurelia Ledger — Smart Budget & Private Wealth Manager
+
+**A modern, full-stack Ruby on Rails + PostgreSQL personal finance platform styled with Tailwind CSS, Hotwire (Turbo & Stimulus), interactive Chart.js analytics, CSV export, bilingual EN/FR i18n, PWA support, and a server-side AI Financial Coach.**
+
+</div>
+
+---
+
+## Table of Contents
+
+- [About the Project](#about-the-project)
+  - [Tech Stack](#tech-stack)
+  - [Key Features](#key-features)
+- [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
-  - [Install](#install)
-  - [Run tests](#run-tests)
-- [👥 Author](#author)
-- [🔭 Future Features](#future-features)
-- [🤝 Contributing](#contributing)
-- [⭐️ Show your support](#support)
-- [🙏 Acknowledgements](#acknowledgements)
-- [📝 License](#license)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Running Tests & Linting](#running-tests--linting)
+- [Deployment (Render)](#deployment-render)
+- [Author](#author)
+- [License](#license)
 
-# 📖 Budget App <a name="about-project"></a>
+---
 
-**Budget App** is a Ruby on Rails mobile web application for streamlined budget management. Users can register and log in to keep their financial data private. The app enables the introduction of transactions linked to specific categories, providing a clear overview of spending per category. With a user-friendly interface, it's a convenient tool for users to efficiently track and manage their budgets.
+## About the Project
 
-## 🛠 Built With <a name="built-with"></a>
-Ruby on Rails, Visual Studia Code, WSL
+**Aurelia Ledger** is a production-grade modernization of the original student Budget App into an editorial **Private Wealth Ivory & Vault Gold** fintech application. Designed for clarity, security, and instant evaluation:
 
-### Tech Stack <a name="tech-stack"></a>
+- **One-Click Live Demo Account:** Reviewers can sign in with a single click (`POST /demo_session`) into a pre-seeded account (`demo@aurelialedger.app`) featuring 6 budget categories and 39 realistic multi-month income and expense records.
+- **Strict Per-User Data Isolation:** Every category, transaction, and analytics query is strictly scoped to `current_user` with PostgreSQL indexes and zero N+1 SQL aggregations.
 
-- **Ruby on Rails**
-- **PostgreSQL**
-- **WSL**
+### Tech Stack
 
-### Key Features <a name="key-features"></a>
+- **Backend:** Ruby on Rails 7.2, Ruby 3.4, Devise Authentication
+- **Database:** PostgreSQL with indexed aggregations (`GROUP BY`, `DATE_TRUNC`)
+- **Frontend:** Tailwind CSS v4 (`tailwindcss-rails`), Hotwire (Turbo Frames & Stimulus), Chart.js
+- **AI Coaching:** Server-side `AiFinancialCoachService` using Ruby's built-in `Net::HTTP` + Google Gemini (`gemini-2.5-flash`) with a zero-breakage deterministic **50/30/20 Financial Engine** fallback
+- **Quality & Testing:** RSpec, FactoryBot, RuboCop
 
-- **User Registration and Login**
-- **Category Spending Overview**
-- **User-Friendly Interface**
+### Key Features
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+- **Executive Wealth Dashboard:** Monthly KPI strip (Total Spent, Total Income, Net Savings Rate, Remaining Budget, Most Active Category) formatted in `tabular-nums` across `USD`, `EUR`, `MAD`, and `CAD`.
+- **Category Budget Health Cards:** Animated monthly budget progress bars with Emerald (`<75%`), Burnished Amber (`75–99%`), and Wine Crimson (`≥100%`) utilization indicators.
+- **Interactive Financial Charts:** Spending by Category Donut Chart and 6-Month Income vs. Expense Cashflow Bar Chart adapting dynamically to Light/Dark themes.
+- **Full Ledger CRUD & One-Click CSV Export:** Search by merchant/notes, filter by category, flow type (`Expense` / `Income`), and date range, then export filtered entries via `GET /transactions.csv`.
+- **Server-Side AI Financial Coach:** Generates a structured JSON brief (`healthScore`, `verdict`, `summary`, `overspentAlerts`, `actionableTips`) inside a Turbo Frame without full-page reloads.
+- **Editorial Theme, Bilingual i18n & PWA:** Light ("Private Wealth Ivory") and Dark ("Vault Charcoal & Champagne Gold") modes, native Rails `EN / FR` switcher, custom SVG vault favicon, Web App Manifest, safe Service Worker, and Footer **Install App** button.
 
-## 🚀 Live Demo <a name="live-demo"></a>
+---
 
-- [Live Demo Link](https://budget-wizard-app.onrender.com)
+## Getting Started
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+### Prerequisites
 
-## 💻 Getting Started <a name="getting-started"></a>
+- Ruby `>= 3.2` (developed on Ruby `3.4.9`)
+- PostgreSQL `>= 14`
+- Bundler
 
-### Setup <a name="setup"></a>
+### Installation
 
-In order to use this project.. Clone this repository to your desired folder by pasting this command in your command line interface:
-
-  https://github.com/tajemouti/budget_app.git
-
-### Prerequisites <a name="prerequisites"></a>
-
-  Ruby on Rails
-  Git
-
-### Install <a name="install"></a>
-
-To install the project's dependencies, run:
-
-```
+```bash
+git clone https://github.com/tajemouti/budget_app.git
+cd budget_app
 bundle install
+bin/rails db:prepare
+bin/rails db:seed
+bin/dev
 ```
 
-### Run tests <a name="run tests"></a>
+Visit `http://localhost:3000` and click **Try Live Demo Account** to explore immediately.
 
-To test, run:
+### Environment Variables
 
+Copy `.env.example` and configure your environment:
+
+```bash
+cp .env.example .env
 ```
-rspec
+
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `DATABASE_URL` | Production | PostgreSQL connection URL |
+| `SECRET_KEY_BASE` | Production | Rails secret key base |
+| `GEMINI_API_KEY` | Optional | Google Gemini API key for live AI coaching (falls back automatically to deterministic 50/30/20 engine if unset) |
+| `GEMINI_MODEL` | Optional | Defaults to `gemini-2.5-flash` |
+
+### Running Tests & Linting
+
+```bash
+bundle exec rspec
+bundle exec rubocop
+bin/rails tailwindcss:build
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+---
 
-## 👥 Author <a name="author"></a>
+## Deployment (Render)
 
+This repository includes a ready-to-deploy [`render.yaml`](render.yaml) Blueprint and [`bin/render-build.sh`](bin/render-build.sh) build script that installs gems, precompiles Tailwind/Sprockets assets, runs PostgreSQL migrations, and idempotently seeds the demo account.
+
+---
+
+## Author
+
+**Ajrass Tajemouti**
+
+- Portfolio: [ajrass.vercel.app](https://ajrass.vercel.app)
 - GitHub: [@tajemouti](https://github.com/tajemouti)
-- Twitter: [@AjrassTajemouti](https://twitter.com/AjrassTajemouti)
-- LinkedIn: [ajrass](https://linkedin.com/in/ajrass)
+- LinkedIn: [linkedin.com/in/ajrass](https://linkedin.com/in/ajrass)
 
-## 🔭 Future Features <a name="future-features"></a>
+---
 
-- **Expense Reminders**
-- **Financial Insights**
-- **Budget Goals**
+## License
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## 🤝 Contributing <a name="contributing"></a>
-
-Contributions, issues, and feature requests are welcome!
-
-Feel free to check the [issues page](../../issues/).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## ⭐️ Show your support <a name="support"></a>
-
-Kindly give this project a star if you like it.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## 🙏 Acknowledgments <a name="acknowledgements"></a>
-
-I would like to thank [Gregoire Vella](https://www.behance.net/gregoirevella) for the original [Design](https://www.behance.net/gallery/19759151/Snapscan-iOs-design-and-branding) on Behance.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## 📝 License <a name="license"></a>
-
-This project is [MIT](/LICENSE) license.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+This project is [MIT](/LICENSE) licensed.

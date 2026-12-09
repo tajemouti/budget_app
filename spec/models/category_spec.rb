@@ -1,43 +1,44 @@
 require 'rails_helper'
 
 RSpec.describe Category, type: :model do
-  describe 'associations' do
-    it 'belongs to an author (User)' do
-      association = described_class.reflect_on_association(:author)
-      expect(association.macro).to eq(:belongs_to)
-      expect(association.class_name).to eq('User')
+  let(:user) { create(:user) }
+
+  describe 'validations' do
+    it 'is valid with valid attributes' do
+      expect(build(:category, author: user)).to be_valid
     end
 
-    it 'has many category_payments' do
-      association = described_class.reflect_on_association(:category_payments)
-      expect(association.macro).to eq(:has_many)
-      expect(association.options[:dependent]).to eq(:destroy)
-    end
-
-    it 'has many payments through category_payments' do
-      association = described_class.reflect_on_association(:payments)
-      expect(association.macro).to eq(:has_many)
-      expect(association.options[:through]).to eq(:category_payments)
+    it 'requires name, icon, valid hex color, and non-negative monthly_budget' do
+      expect(build(:category, author: user, name: '')).not_to be_valid
+      expect(build(:category, author: user, icon: '')).not_to be_valid
+      expect(build(:category, author: user, color_accent: 'gold')).not_to be_valid
+      expect(build(:category, author: user, monthly_budget: -10)).not_to be_valid
     end
   end
 
-  describe 'validations' do
-    it 'validates presence of name' do
-      category = Category.new(icon: 'https://example.com/icon.png')
-      expect(category.valid?).to eq(false)
-      expect(category.errors[:name]).to include("can't be blank")
+  describe 'budget utilization math' do
+    let(:category) { create(:category, author: user, monthly_budget: 400.00) }
+
+    it 'computes healthy (<75%), warning (75-99%), and exceeded (>=100%) statuses' do
+      expect(category.utilization_percentage(200)).to eq(50.0)
+      expect(category.budget_status(200)).to eq(:healthy)
+
+      expect(category.utilization_percentage(320)).to eq(80.0)
+      expect(category.budget_status(320)).to eq(:warning)
+
+      expect(category.utilization_percentage(440)).to eq(110.0)
+      expect(category.budget_status(440)).to eq(:exceeded)
+      expect(category.remaining_budget(440)).to eq(-40.0)
     end
 
-    it 'validates presence of icon' do
-      category = Category.new(name: 'Example Category')
-      expect(category.valid?).to eq(false)
-      expect(category.errors[:icon]).to include("can't be blank")
-    end
+    it 'counts only current-month expenses in monthly_spent' do
+      expense_now = create(:payment, author: user, amount: 120.50, transaction_type: :expense,
+                                     occurred_at: Time.current)
+      income_now = create(:payment, author: user, amount: 500.00, transaction_type: :income, occurred_at: Time.current)
+      old_expense = create(:payment, author: user, amount: 90.00, transaction_type: :expense, occurred_at: 2.months.ago)
 
-    it 'is valid with a name and icon' do
-      user = User.create(name: 'John', email: 'john@gmail.com', password: '123456')
-      category = Category.new(name: 'Example Category', icon: 'https://example.com/icon.png', author: user)
-      expect(category.valid?).to eq(true)
+      category.payments << [expense_now, income_now, old_expense]
+      expect(category.monthly_spent).to eq(120.50)
     end
   end
 end

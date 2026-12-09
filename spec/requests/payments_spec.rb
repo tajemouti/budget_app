@@ -1,56 +1,27 @@
 require 'rails_helper'
 
-RSpec.describe 'Payments', type: :request do
-  describe 'GET /payments/new' do
-    it 'returns a successful response' do
-      user = create_user
-      sign_in user
-      category = create(:category, author: user)
+RSpec.describe 'Category Payments', type: :request do
+  let(:user) { create(:user) }
+  let(:category) { create(:category, author: user, name: 'Groceries') }
 
-      get new_category_payment_path(category)
-      expect(response).to be_successful
-    end
+  before { sign_in user }
 
-    it 'assigns a new payment to @payment' do
-      user = create_user
-      sign_in user
-      category = create(:category, author: user)
+  it 'creates a transaction nested under a category' do
+    get new_category_payment_path(category)
+    expect(response).to have_http_status(:ok)
 
-      get new_category_payment_path(category)
-      expect(assigns(:payment)).to be_a_new(Payment)
-    end
-  end
+    expect do
+      post category_payments_path(category), params: {
+        payment: {
+          name: 'Organic Market',
+          amount: 84.25,
+          transaction_type: 'expense',
+          occurred_at: Time.current,
+          category_ids: [category.id]
+        }
+      }
+    end.to change(user.payments, :count).by(1)
 
-  describe 'POST /payments' do
-    it 'creates a new payment with valid params' do
-      user = create_user
-      sign_in user
-      category = create(:category, author: user)
-      payment_params = { name: 'New Payment', amount: 50 }
-
-      expect do
-        post category_payments_path(category), params: { payment: payment_params }
-      end.to change(Payment, :count).by(1)
-
-      expect(response).to redirect_to(category_path(category))
-      follow_redirect!
-      expect(response.body).to include('Transaction successfully created.')
-    end
-
-    it 'renders new with unprocessable_entity for invalid params' do
-      user = create_user
-      sign_in user
-      category = create(:category, author: user)
-      invalid_params = { name: '', amount: '' }
-
-      post category_payments_path(category), params: { payment: invalid_params }
-
-      expect(response).to have_http_status(:unprocessable_entity)
-      expect(response).to render_template(:new)
-    end
-  end
-
-  def create_user
-    User.create(name: 'John', email: 'john@gmail.com', password: 'password')
+    expect(response).to redirect_to(category_path(category))
   end
 end

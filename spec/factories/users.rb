@@ -1,7 +1,10 @@
 FactoryBot.define do
   factory :user do
-    sequence(:name) { |n| "User #{n}" }
-    sequence(:email) { |n| "user#{n}@example.com" }
-    password { 'password' }
+    name { 'Claire Moreau' }
+    sequence(:email) { |n| "user#{n}@aurelialedger.app" }
+    password { 'SecurePass123!' }
+    password_confirmation { 'SecurePass123!' }
+    currency { 'USD' }
+    locale { 'en' }
   end
 end
