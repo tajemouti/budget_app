@@ -1,26 +1,76 @@
-<div class="container">
+<% content_for :title, @category.name %>
 
-  <div class="back">
-    <%= link_to "<", categories_path %>
-  </div>
-
-  <h2 class="list blue">TRANSACTIONS</h2>
-
-  <div class="list">
-    <h3><%= @category.name %></h3>
-    <p class="amount">$<%= @sum %></p>
-  </div>
-
-  <div class="sub-container">
-    <% @payments.each do |payment| %>
-      <div class="list">
-        <p class="category"><%= payment.name %></p>
-        <p class="amount">$<%= payment.amount %></p>
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background-color: <%= @category.color_accent %>;">
+        <%= category_icon_svg(@category.icon, classes: "w-6 h-6") %>
       </div>
-    <% end %>
+      <div>
+        <h1 class="font-editorial text-3xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= @category.name %></h1>
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93] mt-0.5 tabular-money">
+          <%= t('categories.monthly_cap') %>: <%= format_money(@category.monthly_budget) %>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <%= link_to t('categories.edit'), edit_category_path(@category),
+          class: "px-3.5 py-2 rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-white dark:bg-[#1C1A17] text-xs font-semibold" %>
+      <%= link_to "+ #{t('categories.add_entry')}", new_category_payment_path(@category),
+          class: "px-4 py-2 rounded-xl bg-[#141824] dark:bg-[#D97706] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm" %>
+    </div>
   </div>
 
-  <div class="add-new">
-    <%= link_to "ADD A NEW TRANSACTION", new_category_payment_path(@category) %>
+  <!-- Budget Progress Card -->
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('categories.spent_this_month') %></p>
+        <p class="tabular-money text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= format_money(@monthly_spent) %></p>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93]"><%= t('categories.total_all_time') %></p>
+        <p class="tabular-money text-lg font-semibold text-[#64748B] dark:text-[#D6D1C7]"><%= format_money(@total_sum) %></p>
+      </div>
+    </div>
+    <div class="h-2.5 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+      <div class="h-full rounded-full budget-progress-fill <%= budget_bar_color_class(@status) %>" style="width: <%= [@utilization, 100.0].min %>%;"></div>
+    </div>
+    <div class="flex items-center justify-between text-xs">
+      <span class="tabular-money font-medium text-[#64748B] dark:text-[#A39E93]"><%= @utilization %>%</span>
+      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border <%= budget_badge_class(@status) %>">
+        <%= t("dashboard.categories_section.status.#{@status}") %>
+      </span>
+    </div>
+  </div>
+
+  <!-- Category Transactions -->
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] overflow-hidden shadow-sm">
+    <% if @payments.any? %>
+      <div class="divide-y divide-[#EFE9DC] dark:divide-[#2C2822]">
+        <% @payments.each do |tx| %>
+          <div class="px-6 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= tx.name %></p>
+              <p class="text-xs text-[#64748B] dark:text-[#A39E93] mt-0.5">
+                <span class="tabular-money"><%= I18n.l(tx.occurred_at.to_date, format: '%d %b %Y') %></span>
+                <% if tx.notes.present? %>
+                  • <%= tx.notes %>
+                <% end %>
+              </p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="tabular-money text-sm font-semibold <%= tx.income? ? 'text-[#15803D] dark:text-[#86EFAC]' : 'text-[#141824] dark:text-[#F5F2EB]' %>">
+                <%= tx.income? ? '+' : '-' %><%= format_money(tx.amount) %>
+              </span>
+              <%= link_to t('categories.edit'), edit_transaction_path(tx), class: "text-xs text-[#64748B] hover:text-[#B45309]" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="p-8 text-center text-sm text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.recent.empty') %></p>
+    <% end %>
   </div>
 </div>

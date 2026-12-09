@@ -1,11 +1,116 @@
-<div class="splash">
-	<h1>Budget Wizard</h1>
-  <div class="sign-in">
-    <%= link_to "Sign in", new_user_session_path %>
-  </div>
-  <div class="sign-up">
-    <%= link_to "Sign up", new_user_registration_path %>
-  </div>
-</div>
+<% content_for :title, t('app.tagline') %>
 
+<section class="relative overflow-hidden guilloche-bg border-b border-[#E7E0D3] dark:border-[#2C2822]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#B45309]/30 bg-[#B45309]/10 dark:bg-[#EAB308]/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B45309] dark:text-[#EAB308]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B45309] dark:bg-[#EAB308]"></span>
+          <%= t('splash.eyebrow') %>
+        </div>
 
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#141824] dark:text-[#F5F2EB] leading-[1.1]">
+          <%= t('splash.headline') %>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#475569] dark:text-[#B8B2A6] max-w-2xl leading-relaxed">
+          <%= t('splash.subheadline') %>
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <%= button_to demo_session_path, method: :post,
+              class: "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] font-semibold text-sm shadow-lg shadow-[#141824]/15 transition-all cursor-pointer" do %>
+            <span><%= t('splash.cta_demo') %></span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <% end %>
+
+          <%= link_to t('splash.cta_signup'), new_user_registration_path,
+              class: "inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-white dark:bg-[#1C1A17] hover:border-[#B45309] text-[#141824] dark:text-[#F5F2EB] font-semibold text-sm transition-colors" %>
+
+          <%= link_to t('splash.cta_signin'), new_user_session_path,
+              class: "inline-flex items-center justify-center px-4 py-3.5 rounded-xl text-sm font-semibold text-[#64748B] dark:text-[#A39E93] hover:text-[#141824] dark:hover:text-[#F5F2EB] transition-colors" %>
+        </div>
+
+        <p class="text-xs text-[#64748B] dark:text-[#A39E93]">
+          <%= t('splash.cta_demo_hint') %>
+        </p>
+      </div>
+
+      <!-- Right Wealth Preview Card -->
+      <div class="lg:col-span-5">
+        <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-xl shadow-[#141824]/5 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#EFE9DC] dark:border-[#2C2822] pb-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-[#64748B] dark:text-[#A39E93] font-semibold">Private Ledger Preview</p>
+              <p class="font-editorial text-xl font-semibold text-[#141824] dark:text-[#F5F2EB] mt-0.5">Monthly Wealth Pulse</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#15803D]/10 text-[#15803D] dark:text-[#86EFAC] tabular-money">50.6% Saved</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl bg-[#FAF7F2] dark:bg-[#121110] p-3.5 border border-[#EFE9DC] dark:border-[#2C2822]">
+              <p class="text-[11px] text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.income') %></p>
+              <p class="tabular-money text-lg font-semibold text-[#15803D] dark:text-[#86EFAC] mt-1">$7,300.00</p>
+            </div>
+            <div class="rounded-xl bg-[#FAF7F2] dark:bg-[#121110] p-3.5 border border-[#EFE9DC] dark:border-[#2C2822]">
+              <p class="text-[11px] text-[#64748B] dark:text-[#A39E93]"><%= t('dashboard.kpi.spent') %></p>
+              <p class="tabular-money text-lg font-semibold text-[#141824] dark:text-[#F5F2EB] mt-1">$3,605.85</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Housing & Utilities</span>
+                <span class="tabular-money text-[#B45309] dark:text-[#FCD34D]">92%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+                <div class="h-full rounded-full bg-[#D97706] w-[92%]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Dining & Groceries</span>
+                <span class="tabular-money text-[#BE123C] dark:text-[#FDA4AF]">107%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+                <div class="h-full rounded-full bg-[#BE123C] w-full"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Health & Wellness</span>
+                <span class="tabular-money text-[#15803D] dark:text-[#86EFAC]">69%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
+                <div class="h-full rounded-full bg-[#15803D] w-[69%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Highlights -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <% [
+      { title: t('splash.features.envelopes_title'), desc: t('splash.features.envelopes_desc'), icon: 'landmark' },
+      { title: t('splash.features.charts_title'), desc: t('splash.features.charts_desc'), icon: 'bolt' },
+      { title: t('splash.features.coach_title'), desc: t('splash.features.coach_desc'), icon: 'briefcase' },
+      { title: t('splash.features.csv_title'), desc: t('splash.features.csv_desc'), icon: 'shopping-bag' }
+    ].each do |feat| %>
+      <div class="wealth-card rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-[#FAF7F2] dark:bg-[#121110] border border-[#E7E0D3] dark:border-[#2C2822] flex items-center justify-center text-[#B45309] dark:text-[#EAB308] mb-4">
+          <%= category_icon_svg(feat[:icon], classes: "w-5 h-5") %>
+        </div>
+        <h3 class="font-editorial text-lg font-semibold text-[#141824] dark:text-[#F5F2EB] mb-2"><%= feat[:title] %></h3>
+        <p class="text-sm text-[#64748B] dark:text-[#A39E93] leading-relaxed"><%= feat[:desc] %></p>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,28 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>" class="h-full scroll-smooth">
   <head>
-    <title>BudgetApp</title>
+    <title><%= content_for?(:title) ? "#{yield(:title)} — Aurelia Ledger" : "Aurelia Ledger — #{t('app.tagline')}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= t('app.short_desc') %>">
+    <meta name="theme-color" content="#141824">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <script>
+      (function() {
+        var saved = localStorage.getItem("aurelia-theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   </head>
 
-  <body>
-    <% if user_signed_in? %>
-      <nav>
-        <p>Hello <%= current_user.name %></p>
-        <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
-      </nav>
-    <% end %>
+  <body class="min-h-full flex flex-col bg-[#FAF7F2] dark:bg-[#121110] text-[#141824] dark:text-[#F5F2EB] transition-colors duration-200">
+    <%= render "shared/navbar" %>
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    <main class="flex-1 w-full">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
 
-    <%= yield %>
+    <%= render "shared/footer" %>
   </body>
 </html>

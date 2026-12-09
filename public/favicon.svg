@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vaultBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2436"/>
+      <stop offset="100%" stop-color="#121110"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="48%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#vaultBg)" stroke="url(#goldLeaf)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="22" stroke="url(#goldLeaf)" stroke-width="1.2" stroke-opacity="0.45"/>
+  <path d="M22 45L32 18L42 45" stroke="url(#goldLeaf)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.5 36.5H38.5" stroke="url(#goldLeaf)" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="18" r="2.6" fill="#FDE68A"/>
+</svg>

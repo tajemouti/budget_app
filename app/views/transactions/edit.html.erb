@@ -1,0 +1,8 @@
+<% content_for :title, t('transactions.edit_title') %>
+
+<div class="max-w-xl mx-auto px-4 sm:px-6 py-10">
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 sm:p-8 shadow-sm">
+    <h1 class="font-editorial text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB] mb-6"><%= t('transactions.edit_title') %></h1>
+    <%= render "form", transaction: @transaction, categories: @categories, form_url: transaction_path(@transaction), form_method: :patch, cancel_path: transactions_path %>
+  </div>
+</div>

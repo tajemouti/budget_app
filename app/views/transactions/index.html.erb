@@ -1,0 +1,147 @@
+<% content_for :title, t('transactions.title') %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-editorial text-3xl font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= t('transactions.title') %></h1>
+      <p class="text-sm text-[#64748B] dark:text-[#A39E93] mt-1"><%= t('transactions.subtitle') %></p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <%= link_to transactions_path(request.query_parameters.merge(format: :csv)),
+          data: { turbo: false },
+          class: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-white dark:bg-[#1C1A17] hover:border-[#B45309] text-xs font-semibold text-[#141824] dark:text-[#F5F2EB] transition-colors" do %>
+        <svg class="w-3.5 h-3.5 text-[#B45309] dark:text-[#EAB308]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        <span><%= t('transactions.export_csv') %></span>
+      <% end %>
+
+      <%= link_to "+ #{t('transactions.add_button')}", new_transaction_path,
+          class: "inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1E293B] dark:bg-[#D97706] dark:hover:bg-[#B45309] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shadow-sm transition-colors" %>
+    </div>
+  </div>
+
+  <!-- Filters Card -->
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-5 shadow-sm">
+    <%= form_with url: transactions_path, method: :get, class: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end" do |f| %>
+      <div class="lg:col-span-2">
+        <%= f.text_field :q, value: params[:q], placeholder: t('transactions.filters.search_placeholder'),
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-3.5 py-2 text-xs text-[#141824] dark:text-[#F5F2EB] focus:outline-none focus:ring-2 focus:ring-[#B45309]/40" %>
+      </div>
+
+      <div>
+        <%= f.select :category_id,
+            options_for_select([[t('transactions.filters.all_categories'), '']] + @categories.map { |c| [c.name, c.id] }, params[:category_id]),
+            {},
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-3 py-2 text-xs text-[#141824] dark:text-[#F5F2EB]" %>
+      </div>
+
+      <div>
+        <%= f.select :transaction_type,
+            options_for_select([
+              [t('transactions.filters.all_types'), ''],
+              [t('transactions.filters.expense'), 'expense'],
+              [t('transactions.filters.income'), 'income']
+            ], params[:transaction_type]),
+            {},
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-3 py-2 text-xs text-[#141824] dark:text-[#F5F2EB]" %>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <%= f.date_field :date_from, value: params[:date_from], aria: { label: t('transactions.filters.from') },
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-2.5 py-2 text-xs text-[#141824] dark:text-[#F5F2EB]" %>
+        <%= f.date_field :date_to, value: params[:date_to], aria: { label: t('transactions.filters.to') },
+            class: "w-full rounded-xl border border-[#D4CBB8] dark:border-[#3A342B] bg-[#FAF7F2] dark:bg-[#121110] px-2.5 py-2 text-xs text-[#141824] dark:text-[#F5F2EB]" %>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <%= f.submit t('transactions.filters.apply'),
+            class: "flex-1 px-3.5 py-2 rounded-xl bg-[#141824] dark:bg-[#D97706] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold cursor-pointer" %>
+        <%= link_to t('transactions.filters.reset'), transactions_path,
+            class: "px-3 py-2 rounded-xl border border-[#E7E0D3] dark:border-[#2C2822] text-xs font-medium text-[#64748B] hover:text-[#141824] dark:hover:text-[#F5F2EB]" %>
+      </div>
+    <% end %>
+
+    <!-- Summary Bar -->
+    <div class="mt-4 pt-3.5 border-t border-[#EFE9DC] dark:border-[#2C2822] flex flex-wrap items-center justify-between gap-3 text-xs">
+      <span class="text-[#64748B] dark:text-[#A39E93]"><%= t('transactions.summary.showing', count: @transactions.size) %></span>
+      <div class="flex items-center gap-5 tabular-money">
+        <span class="text-[#15803D] dark:text-[#86EFAC] font-semibold">
+          <%= t('transactions.summary.income') %>: +<%= format_money(@filtered_income) %>
+        </span>
+        <span class="text-[#141824] dark:text-[#F5F2EB] font-semibold">
+          <%= t('transactions.summary.expenses') %>: -<%= format_money(@filtered_expenses) %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions Table -->
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] overflow-hidden shadow-sm">
+    <% if @transactions.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#EFE9DC] dark:border-[#2C2822] bg-[#FAF7F2]/80 dark:bg-[#14120F] text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A39E93]">
+              <th class="px-5 py-3.5"><%= t('transactions.table.date') %></th>
+              <th class="px-5 py-3.5"><%= t('transactions.table.merchant') %></th>
+              <th class="px-5 py-3.5"><%= t('transactions.table.category') %></th>
+              <th class="px-5 py-3.5"><%= t('transactions.table.type') %></th>
+              <th class="px-5 py-3.5 text-right"><%= t('transactions.table.amount') %></th>
+              <th class="px-5 py-3.5 text-right"><%= t('transactions.table.actions') %></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EFE9DC] dark:divide-[#2C2822] text-sm">
+            <% @transactions.each do |tx| %>
+              <tr class="hover:bg-[#FAF7F2]/60 dark:hover:bg-[#161411] transition-colors">
+                <td class="px-5 py-3.5 whitespace-nowrap text-xs tabular-money text-[#64748B] dark:text-[#A39E93]">
+                  <%= I18n.l(tx.occurred_at.to_date, format: '%d %b %Y') %>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="font-semibold text-[#141824] dark:text-[#F5F2EB]"><%= tx.name %></p>
+                  <% if tx.notes.present? %>
+                    <p class="text-xs text-[#64748B] dark:text-[#A39E93] mt-0.5 line-clamp-1"><%= tx.notes %></p>
+                  <% end %>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <% if tx.categories.any? %>
+                      <% tx.categories.each do |cat| %>
+                        <%= link_to category_path(cat), class: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-[#FAF7F2] dark:bg-[#121110] border border-[#E7E0D3] dark:border-[#2C2822] hover:border-[#B45309]" do %>
+                          <span class="w-1.5 h-1.5 rounded-full" style="background-color: <%= cat.color_accent %>;"></span>
+                          <%= cat.name %>
+                        <% end %>
+                      <% end %>
+                    <% else %>
+                      <span class="text-xs text-[#94A3B8]"><%= t('transactions.table.uncategorized') %></span>
+                    <% end %>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border <%= tx.income? ? 'bg-[#15803D]/10 text-[#15803D] dark:text-[#86EFAC] border-[#15803D]/25' : 'bg-[#B45309]/10 text-[#B45309] dark:text-[#FCD34D] border-[#B45309]/25' %>">
+                    <%= t("transactions.filters.#{tx.transaction_type}") %>
+                  </span>
+                </td>
+                <td class="px-5 py-3.5 whitespace-nowrap text-right tabular-money font-semibold <%= tx.income? ? 'text-[#15803D] dark:text-[#86EFAC]' : 'text-[#141824] dark:text-[#F5F2EB]' %>">
+                  <%= tx.income? ? '+' : '-' %><%= format_money(tx.amount) %>
+                </td>
+                <td class="px-5 py-3.5 whitespace-nowrap text-right text-xs">
+                  <div class="inline-flex items-center gap-3">
+                    <%= link_to t('categories.edit'), edit_transaction_path(tx), class: "text-[#64748B] hover:text-[#B45309] font-medium" %>
+                    <%= button_to t('categories.delete'), transaction_path(tx), method: :delete,
+                        data: { turbo_confirm: t('transactions.confirm_delete') },
+                        class: "text-[#BE123C] hover:underline font-medium cursor-pointer" %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="p-10 text-center text-sm text-[#64748B] dark:text-[#A39E93]"><%= t('transactions.table.empty') %></p>
+    <% end %>
+  </div>
+</div>

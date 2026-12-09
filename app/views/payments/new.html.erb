@@ -1,27 +1,10 @@
-<div class="container">
-  <div class="back">
-    <%= link_to "<", category_path(@category) %>
-  </div>
+<% content_for :title, t('transactions.new_title') %>
 
-	<h2 class="list blue">NEW TRANSACTION</h2>
-    
-  <div class="sub-container">
-    <%= form_with model: @payment, url: category_payments_path(@category) do |form| %>
-      <div>
-        <%= form.label :name %><br>
-        <%= form.text_field :name, class: "field", required: true %>
-      </div>
-      <div>
-        <%= form.label :amount %><br>
-        <%= form.number_field :amount, class: "field", required: true %>
-      </div>
-      <div>
-        <%= form.label "Categories" %><br>
-        <%= form.collection_select(:category_ids, current_user.categories, :id, :name, {}, { multiple: true, class: "field", required: true }) %>
-      </div>
-      <div class="add-item">
-        <%= form.submit "ADD TRANSACTION", class: "add" %>
-      </div>
-    <% end %>
+<div class="max-w-xl mx-auto px-4 sm:px-6 py-10">
+  <div class="rounded-2xl border border-[#E7E0D3] dark:border-[#2C2822] bg-white dark:bg-[#1C1A17] p-6 sm:p-8 shadow-sm">
+    <p class="text-xs font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#EAB308] mb-1"><%= @category.name %></p>
+    <h1 class="font-editorial text-2xl font-semibold text-[#141824] dark:text-[#F5F2EB] mb-6"><%= t('transactions.new_title') %></h1>
+    <% @payment.category_ids = [@category.id] if @payment.category_ids.empty? %>
+    <%= render "transactions/form", transaction: @payment, categories: @categories, form_url: category_payments_path(@category), form_method: :post, cancel_path: category_path(@category) %>
   </div>
 </div>
