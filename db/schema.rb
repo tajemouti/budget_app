@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2023_11_28_001243) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_09_210500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,6 +20,9 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_28_001243) do
     t.bigint "author_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "color_accent", default: "#B45309", null: false
+    t.decimal "monthly_budget", precision: 12, scale: 2, default: "500.0", null: false
+    t.index ["author_id", "name"], name: "index_categories_on_author_id_and_name"
     t.index ["author_id"], name: "index_categories_on_author_id"
   end
 
@@ -28,16 +31,22 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_28_001243) do
     t.bigint "payment_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["category_id", "payment_id"], name: "index_category_payments_on_category_id_and_payment_id", unique: true
     t.index ["category_id"], name: "index_category_payments_on_category_id"
     t.index ["payment_id"], name: "index_category_payments_on_payment_id"
   end
 
   create_table "payments", force: :cascade do |t|
     t.string "name"
-    t.integer "amount"
+    t.decimal "amount", precision: 12, scale: 2, default: "0.0", null: false
     t.bigint "author_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "transaction_type", default: 0, null: false
+    t.datetime "occurred_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.text "notes"
+    t.index ["author_id", "occurred_at"], name: "index_payments_on_author_id_and_occurred_at"
+    t.index ["author_id", "transaction_type"], name: "index_payments_on_author_id_and_transaction_type"
     t.index ["author_id"], name: "index_payments_on_author_id"
   end
 
@@ -50,6 +59,8 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_28_001243) do
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
+    t.string "currency", default: "USD", null: false
+    t.string "locale", default: "en", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
