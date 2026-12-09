@@ -1,9 +1,15 @@
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
   Exclude:
     - "db/**/*"
-    - "bin/*" 
+    - "bin/*"
     - "config/**/*"
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "log/**/*"
+    - "storage/**/*"
+    - "public/**/*"
     - "Guardfile"
     - "Rakefile"
     - "node_modules/**/*"
