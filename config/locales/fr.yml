@@ -182,6 +182,7 @@ fr:
     loading: "Ouverture de votre grand livre…"
     waking_server: "Réveil du serveur en cours… L'instance Render prend quelques secondes à démarrer."
     coach_analyzing: "Analyse de vos enveloppes mensuelles et ratios 50/30/20…"
+    dismiss: "Fermer"
   date:
     abbr_month_names: [~, Jan, Fév, Mar, Avr, Mai, Juin, Juil, Aoû, Sep, Oct, Nov, Déc]
     month_names: [~, Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août, Septembre, Octobre, Novembre, Décembre]

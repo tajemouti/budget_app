@@ -1,47 +1,63 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["overlay", "message", "wakeupBadge"]
+  static targets = ["overlay", "message", "wakeupBadge", "dismissButton"]
   static values = {
     defaultMessage: String,
     wakingMessage: String,
     debounceMs: { type: Number, default: 250 },
-    wakeupMs: { type: Number, default: 3000 }
+    wakeupMs: { type: Number, default: 3000 },
+    dismissMs: { type: Number, default: 5000 }
   }
 
   connect() {
     this.showTimer = null
     this.wakeupTimer = null
-    this.activeRequests = 0
+    this.dismissTimer = null
+    this.isVisible = false
 
-    this.boundStart = (e) => this.handleStart(e)
-    this.boundEnd = () => this.handleEnd()
+    // Guarantee clean hidden state on connect
+    this.clearTimers()
+    this.hideOverlay()
+
+    this.boundVisit = () => this.scheduleShow(false)
+    this.boundSubmitStart = (e) => this.handleSubmitStart(e)
+    this.boundEnd = () => this.dismiss()
     this.boundClick = (e) => this.handleImmediateClick(e)
+    this.boundKeydown = (e) => this.handleKeydown(e)
 
-    document.addEventListener("turbo:visit", this.boundStart)
-    document.addEventListener("turbo:submit-start", this.boundStart)
-    document.addEventListener("turbo:before-fetch-request", this.boundStart)
-
-    document.addEventListener("turbo:load", this.boundEnd)
-    document.addEventListener("turbo:submit-end", this.boundEnd)
-    document.addEventListener("turbo:render", this.boundEnd)
-    document.addEventListener("turbo:fetch-request-error", this.boundEnd)
-    window.addEventListener("pageshow", this.boundEnd)
+    // Trigger ONLY on explicit user navigations and form submissions (never turbo:before-fetch-request)
+    document.addEventListener("turbo:visit", this.boundVisit)
+    document.addEventListener("turbo:submit-start", this.boundSubmitStart)
     document.addEventListener("click", this.boundClick)
+
+    // Clean teardown on every terminal lifecycle event
+    document.addEventListener("turbo:load", this.boundEnd)
+    document.addEventListener("turbo:render", this.boundEnd)
+    document.addEventListener("turbo:submit-end", this.boundEnd)
+    document.addEventListener("turbo:frame-load", this.boundEnd)
+    document.addEventListener("turbo:fetch-request-error", this.boundEnd)
+    document.addEventListener("turbo:before-cache", this.boundEnd)
+    window.addEventListener("pageshow", this.boundEnd)
+    document.addEventListener("keydown", this.boundKeydown)
   }
 
   disconnect() {
     this.clearTimers()
-    document.removeEventListener("turbo:visit", this.boundStart)
-    document.removeEventListener("turbo:submit-start", this.boundStart)
-    document.removeEventListener("turbo:before-fetch-request", this.boundStart)
+    this.hideOverlay()
+
+    document.removeEventListener("turbo:visit", this.boundVisit)
+    document.removeEventListener("turbo:submit-start", this.boundSubmitStart)
+    document.removeEventListener("click", this.boundClick)
 
     document.removeEventListener("turbo:load", this.boundEnd)
-    document.removeEventListener("turbo:submit-end", this.boundEnd)
     document.removeEventListener("turbo:render", this.boundEnd)
+    document.removeEventListener("turbo:submit-end", this.boundEnd)
+    document.removeEventListener("turbo:frame-load", this.boundEnd)
     document.removeEventListener("turbo:fetch-request-error", this.boundEnd)
+    document.removeEventListener("turbo:before-cache", this.boundEnd)
     window.removeEventListener("pageshow", this.boundEnd)
-    document.removeEventListener("click", this.boundClick)
+    document.removeEventListener("keydown", this.boundKeydown)
   }
 
   handleImmediateClick(event) {
@@ -50,21 +66,27 @@ export default class extends Controller {
     this.scheduleShow(true)
   }
 
-  handleStart(event) {
-    // Let the AI Coach Turbo Frame use its own in-card gold shimmer skeleton
-    if (event.target && event.target.id === "ai_coach_panel") return
-    if (event.detail && event.detail.fetchOptions && event.detail.url) {
-      const urlStr = event.detail.url.toString()
-      if (urlStr.includes("/ai_insights") || urlStr.endsWith(".csv")) return
-    }
+  handleSubmitStart(event) {
+    const form = event.target
+    if (!form) return
 
-    const form = event.target && event.target.closest ? event.target.closest("form") : null
-    if (form && form.action && form.action.includes("/ai_insights")) return
+    // Skip inline Turbo Frame forms (e.g. AI Financial Coach uses its own shimmer skeleton)
+    if (form.closest && form.closest("turbo-frame#ai_coach_panel")) return
+    if (form.action && (form.action.includes("/ai_insights") || form.action.endsWith(".csv"))) return
+
+    const frameTarget = form.getAttribute && form.getAttribute("data-turbo-frame")
+    if (frameTarget && frameTarget !== "_top") return
 
     this.scheduleShow(false)
   }
 
-  handleEnd() {
+  handleKeydown(event) {
+    if (event.key === "Escape" && this.isVisible) {
+      this.dismiss()
+    }
+  }
+
+  dismiss() {
     this.clearTimers()
     this.hideOverlay()
   }
@@ -77,6 +99,10 @@ export default class extends Controller {
     }
     if (this.hasWakeupBadgeTarget) {
       this.wakeupBadgeTarget.classList.add("hidden")
+    }
+    if (this.hasDismissButtonTarget) {
+      this.dismissButtonTarget.hidden = true
+      this.dismissButtonTarget.classList.add("hidden")
     }
 
     if (immediate) {
@@ -94,10 +120,19 @@ export default class extends Controller {
         this.wakeupBadgeTarget.classList.remove("hidden")
       }
     }, this.wakeupMsValue)
+
+    this.dismissTimer = setTimeout(() => {
+      if (this.isVisible && this.hasDismissButtonTarget) {
+        this.dismissButtonTarget.hidden = false
+        this.dismissButtonTarget.classList.remove("hidden")
+      }
+    }, this.dismissMsValue)
   }
 
   showOverlay() {
     if (!this.hasOverlayTarget) return
+    this.isVisible = true
+    this.overlayTarget.hidden = false
     this.overlayTarget.classList.remove("hidden", "opacity-0", "pointer-events-none")
     this.overlayTarget.classList.add("flex", "opacity-100")
     this.overlayTarget.setAttribute("aria-hidden", "false")
@@ -105,9 +140,15 @@ export default class extends Controller {
 
   hideOverlay() {
     if (!this.hasOverlayTarget) return
+    this.isVisible = false
+    this.overlayTarget.hidden = true
     this.overlayTarget.classList.add("hidden", "opacity-0", "pointer-events-none")
     this.overlayTarget.classList.remove("flex", "opacity-100")
     this.overlayTarget.setAttribute("aria-hidden", "true")
+    if (this.hasDismissButtonTarget) {
+      this.dismissButtonTarget.hidden = true
+      this.dismissButtonTarget.classList.add("hidden")
+    }
   }
 
   clearTimers() {
@@ -118,6 +159,10 @@ export default class extends Controller {
     if (this.wakeupTimer) {
       clearTimeout(this.wakeupTimer)
       this.wakeupTimer = null
+    }
+    if (this.dismissTimer) {
+      clearTimeout(this.dismissTimer)
+      this.dismissTimer = null
     }
   }
 }

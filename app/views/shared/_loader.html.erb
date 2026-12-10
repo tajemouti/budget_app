@@ -1,4 +1,5 @@
 <div id="global-branded-loader"
+     hidden
      data-turbo-permanent
      data-controller="loader"
      data-loader-default-message-value="<%= t('loader.loading') %>"
@@ -33,5 +34,14 @@
     <div class="h-1.5 w-full rounded-full bg-[#EFE9DC] dark:bg-[#2C2822] overflow-hidden">
       <div class="loader-progress-bar h-full w-2/5 rounded-full bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#F59E0B]"></div>
     </div>
+
+    <!-- Safety Escape Hatch (shown only after > 5s) -->
+    <button type="button"
+            hidden
+            data-loader-target="dismissButton"
+            data-action="click->loader#dismiss"
+            class="hidden mx-auto inline-flex items-center justify-center px-3 py-1 rounded-lg text-[11px] font-medium text-[#64748B] dark:text-[#A39E93] hover:text-[#141824] dark:hover:text-[#F5F2EB] border border-[#E7E0D3] dark:border-[#2C2822] transition-colors cursor-pointer">
+      <%= t('loader.dismiss') %>
+    </button>
   </div>
 </div>

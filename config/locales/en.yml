@@ -182,6 +182,7 @@ en:
     loading: "Opening your ledger…"
     waking_server: "Waking up the server… Render free instances take a few seconds to start."
     coach_analyzing: "Reviewing your monthly envelopes and 50/30/20 ratios…"
+    dismiss: "Dismiss"
   date:
     abbr_month_names: [~, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
     month_names: [~, January, February, March, April, May, June, July, August, September, October, November, December]
